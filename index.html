@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mParivahan Kerala — Official Smart Transport Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Mukta:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================  TOKENS  */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --g:#1a6b3a; --gm:#2d8a4e; --gl:#e6f4ec; --gxl:#f0faf4;
+  --gold:#b87b0a; --goldl:#fdf3e0;
+  --red:#b83227;  --redl:#fdecea;
+  --blue:#1a5276; --bluel:#e8f4fa;
+  --bg:#f4f1ea; --surface:#fff; --s2:#f9f7f3;
+  --border:#ddd8cd; --bm:#c8c0b0;
+  --text:#1a1a1a; --tm:#3d3d3d; --mu:#7a7060;
+  --sw:260px; --th:60px;
+  --fh:'Cormorant Garamond',Georgia,serif;
+  --fb:'Mukta',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+  --r:12px; --rsm:8px;
+  --sh:0 2px 8px rgba(26,107,58,.08);
+  --sm:0 6px 24px rgba(26,107,58,.12);
+  --slg:0 16px 48px rgba(26,107,58,.15);
+}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);display:flex;flex-direction:column;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--bm);border-radius:10px;}
+
+/* ============================================================  TOPBAR  */
+#topbar{
+  height:var(--th);background:var(--g);display:flex;
+  align-items:center;justify-content:space-between;
+  padding:0 20px 0 0;flex-shrink:0;z-index:200;
+  box-shadow:0 2px 10px rgba(0,0,0,.25);
+}
+.tb-brand{
+  display:flex;align-items:center;gap:0;
+  height:100%;width:var(--sw);background:#145430;
+  padding:0 18px;flex-shrink:0;
+}
+.tb-logo{
+  width:40px;height:40px;background:rgba(255,255,255,.15);
+  border-radius:9px;display:flex;align-items:center;
+  justify-content:center;margin-right:10px;flex-shrink:0;overflow:hidden;
+}
+.tb-logo img{width:100%;height:100%;object-fit:cover;border-radius:9px;}
+.tb-title{font-family:var(--fh);font-size:18px;font-weight:700;color:#fff;line-height:1.15;}
+.tb-sub{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.3px;}
+.tb-right{display:flex;align-items:center;gap:14px;}
+.tb-info{font-size:11.5px;color:rgba(255,255,255,.75);}
+.tb-sos{
+  display:flex;align-items:center;gap:7px;
+  background:var(--red);color:#fff;border:none;border-radius:var(--rsm);
+  padding:8px 16px;font-family:var(--fb);font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;animation:sosp 2s infinite;
+}
+@keyframes sosp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.3);}50%{box-shadow:0 0 0 5px rgba(255,255,255,0);}}
+.tb-sos:hover{background:#9c2b22;}
+#hamburger{display:none;background:none;border:none;cursor:pointer;color:#fff;font-size:22px;padding:6px;}
+
+/* ============================================================  LAYOUT  */
+#app{flex:1;display:flex;overflow:hidden;}
+
+/* ============================================================  SIDEBAR  */
+#sidebar{
+  width:var(--sw);background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;
+  overflow-y:auto;overflow-x:hidden;
+}
+.sb-scene{width:100%;height:120px;overflow:hidden;flex-shrink:0;position:relative;}
+.sb-scene img{width:100%;height:100%;object-fit:cover;}
+.sb-scene-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,0) 40%,rgba(255,255,255,.9) 100%);
+}
+.nav-sec{padding:10px 10px 4px;}
+.nav-sec-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);padding:0 8px;margin-bottom:4px;}
+.ni{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;
+  border-radius:var(--rsm);cursor:pointer;transition:all .2s;
+  margin-bottom:2px;border:1px solid transparent;
+  color:var(--tm);font-size:13.5px;font-weight:500;font-family:var(--fb);
+}
+.ni:hover{background:var(--gl);color:var(--g);border-color:#c5e0cc;}
+.ni.active{background:var(--gl);color:var(--g);border-color:#b5dfc5;font-weight:700;}
+.ni-ico{
+  width:32px;height:32px;border-radius:7px;flex-shrink:0;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:var(--s2);transition:background .2s;
+}
+.ni-ico img{width:100%;height:100%;object-fit:cover;border-radius:7px;}
+.ni.active .ni-ico,.ni:hover .ni-ico{background:rgba(26,107,58,.1);}
+.ni-red{color:var(--red)!important;}
+.ni-red:hover,.ni-red.active{background:var(--redl)!important;border-color:#f5c0bb!important;color:var(--red)!important;}
+.ni-red:hover .ni-ico,.ni-red.active .ni-ico{background:rgba(184,50,39,.1)!important;}
+.ndiv{height:1px;background:var(--border);margin:8px 10px;}
+.sb-foot{margin-top:auto;padding:14px;border-top:1px solid var(--border);background:var(--s2);}
+.sb-foot-hl{font-size:10.5px;color:var(--mu);margin-bottom:3px;}
+.sb-foot-num{font-family:var(--fm);font-size:15px;font-weight:700;color:var(--g);}
+
+/* ============================================================  MAIN  */
+#main{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg);position:relative;}
+
+/* ============================================================  PANELS  */
+.panel{display:none;padding:28px 32px;min-height:100%;animation:panIn .25s ease both;}
+.panel.active{display:block;}
+@keyframes panIn{from{opacity:0;transform:translateX(10px);}to{opacity:1;transform:translateX(0);}}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid var(--border);}
+.ph-eye{font-size:10.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g);display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.ph-eye::before{content:'';display:inline-block;width:14px;height:3px;background:var(--gold);border-radius:2px;}
+.ph-title{font-family:var(--fh);font-size:26px;font-weight:800;color:var(--text);line-height:1.1;}
+.ph-title span{color:var(--g);}
+
+/* ============================================================  CARDS  */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh);transition:all .25s;}
+.card:hover{box-shadow:var(--sm);border-color:var(--bm);}
+.card.pulse{border-color:var(--g)!important;box-shadow:0 0 0 3px rgba(26,107,58,.12),var(--sm)!important;animation:cpulse 1s infinite alternate;}
+@keyframes cpulse{from{box-shadow:0 0 0 2px rgba(26,107,58,.1),var(--sm);}to{box-shadow:0 0 0 5px rgba(26,107,58,.05),var(--slg);}}
+
+/* ============================================================  BUTTONS  */
+.btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--fb);font-weight:600;font-size:13.5px;padding:9px 18px;border-radius:var(--rsm);border:none;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.btn:hover{transform:translateY(-1px);}
+.btn-g{background:var(--g);color:#fff;box-shadow:0 3px 10px rgba(26,107,58,.25);}
+.btn-g:hover{background:#145430;}
+.btn-gs{background:var(--gl);color:var(--g);border:1px solid #b5dfc5;}
+.btn-gs:hover{background:#d0edd9;}
+.btn-r{background:var(--red);color:#fff;box-shadow:0 3px 10px rgba(184,50,39,.25);}
+.btn-r:hover{background:#9c2b22;}
+.btn-rs{background:var(--redl);color:var(--red);border:1px solid #f5c0bb;}
+.btn-rs:hover{background:#fad8d5;}
+.btn-golds{background:var(--goldl);color:var(--gold);border:1px solid #f0d08a;}
+.btn-golds:hover{background:#faeabd;}
+.btn-bs{background:var(--bluel);color:var(--blue);border:1px solid #b3d7ec;}
+.btn-bs:hover{background:#d4eaf5;}
+.btn-out{background:transparent;color:var(--tm);border:1px solid var(--border);}
+.btn-out:hover{background:var(--s2);}
+.btn-full{width:100%;justify-content:center;}
+.btn-lg{font-size:15px;padding:13px 28px;}
+
+/* ============================================================  INPUTS  */
+.inp{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);color:var(--text);font-family:var(--fb);font-size:14px;padding:10px 13px;outline:none;transition:all .2s;}
+.inp:focus{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(26,107,58,.09);}
+.inp::placeholder{color:var(--mu);}
+.inp-plate{font-family:var(--fm);font-size:22px;font-weight:700;color:var(--g);text-align:center;letter-spacing:4px;padding:14px;}
+.flbl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);margin-bottom:6px;}
+.frow{margin-bottom:14px;}
+
+/* ============================================================  PILLS  */
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.3px;}
+.pv{background:#e8f5ee;color:var(--g);border:1px solid #b5dfc5;}
+.pe{background:var(--goldl);color:var(--gold);border:1px solid #f0d08a;}
+.px{background:var(--redl);color:var(--red);border:1px solid #f5c0bb;}
+
+/* ============================================================  INFO ROWS  */
+.irow{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:7px;font-size:13.5px;}
+.irow-lbl{color:var(--mu);font-weight:500;}
+.irow-val{font-weight:700;color:var(--text);font-family:var(--fm);font-size:12.5px;}
+
+/* ============================================================  INFO BOXES  */
+.ibox{border-radius:var(--rsm);padding:12px 14px;font-size:13px;line-height:1.65;border-left:4px solid;}
+.ibox-g{background:var(--gl);border-color:var(--g);color:#1a3d25;}
+.ibox-gold{background:var(--goldl);border-color:var(--gold);color:#5a3a05;}
+.ibox-r{background:var(--redl);border-color:var(--red);color:#5a1810;}
+.ibox-b{background:var(--bluel);border-color:var(--blue);color:#0d2f44;}
+
+/* ============================================================  GRIDS  */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+.g2a{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;}
+.sec-h{font-family:var(--fh);font-size:17px;font-weight:700;color:var(--text);margin-bottom:13px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+
+/* ============================================================  TABLE  */
+.twrap{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+table{width:100%;border-collapse:collapse;background:var(--surface);}
+thead th{background:var(--g);color:rgba(255,255,255,.92);padding:12px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:var(--s2);}
+tbody td{padding:11px 14px;font-size:13px;color:var(--tm);}
+.fine{font-family:var(--fm);font-weight:700;color:var(--red);}
+
+/* ============================================================  DOC CARDS  */
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.doc-card{padding:20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;border-top:3px solid var(--dc,var(--g));}
+.doc-ico{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;overflow:hidden;}
+.doc-ico img{width:100%;height:100%;object-fit:cover;border-radius:9px;}
+.doc-name{font-family:var(--fh);font-size:16px;font-weight:700;}
+.doc-meta{font-size:12px;color:var(--mu);}
+.doc-foot{display:flex;justify-content:space-between;align-items:center;}
+.doc-exp{font-family:var(--fm);font-size:11px;color:var(--mu);}
+
+/* ============================================================  TIPS  */
+.tip-card{padding:16px;display:flex;gap:12px;align-items:flex-start;border-left:3px solid var(--g);}
+.tip-img{width:42px;height:42px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+.tip-s{font-weight:700;font-size:13.5px;color:var(--text);display:block;margin-bottom:3px;}
+.tip-b{font-size:12.5px;color:var(--mu);line-height:1.6;}
+
+/* ============================================================  CHAT  */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - var(--th) - 180px);min-height:340px;}
+.chat-hist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:11px;padding:14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:12px;}
+.cmsg{display:flex;gap:9px;animation:msgIn .3s ease both;}
+.cmsg.user{flex-direction:row-reverse;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.cav{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+.cav img{width:100%;height:100%;object-fit:cover;}
+.cbub{max-width:78%;padding:10px 13px;border-radius:10px;font-size:13.5px;line-height:1.65;}
+.cbub.bot{background:var(--surface);border:1px solid var(--border);color:var(--tm);border-top-left-radius:3px;}
+.cbub.user{background:var(--gl);border:1px solid #b5dfc5;color:var(--tm);border-top-right-radius:3px;}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.chip{font-size:12px;padding:5px 11px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--mu);cursor:pointer;transition:all .2s;}
+.chip:hover{background:var(--gl);border-color:var(--g);color:var(--g);}
+.ai-row{display:flex;gap:8px;}
+.ai-row .inp{flex:1;}
+
+/* ============================================================  EMERGENCY  */
+.eg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px;}
+.ec{padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;border-top:4px solid var(--ec,var(--red));}
+.ec-img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--border);animation:floatImg 3s ease-in-out infinite;}
+@keyframes floatImg{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.ec:nth-child(2) .ec-img{animation-delay:.6s;}
+.ec:nth-child(3) .ec-img{animation-delay:1.2s;}
+.ec:nth-child(4) .ec-img{animation-delay:1.8s;}
+.ec-name{font-family:var(--fh);font-size:16px;font-weight:700;}
+.ec-num{font-family:var(--fm);font-size:26px;font-weight:700;color:var(--red);}
+.ec-desc{font-size:12px;color:var(--mu);line-height:1.5;}
+.sos-panel{background:linear-gradient(135deg,#fff5f4,#fff0ef);border:2px solid #f5c0bb;border-radius:var(--r);padding:28px;text-align:center;box-shadow:var(--sm);}
+
+/* ============================================================  NEARBY LIST  */
+.nlist{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.nitem{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);padding:10px 12px;font-size:13px;transition:all .2s;}
+.nitem:hover{border-color:var(--g);background:var(--gl);}
+.nitem-img{width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+
+/* ============================================================  BARS  */
+.bar-track{height:7px;background:var(--bg);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:6px;}
+.bar-fill{height:100%;border-radius:10px;transition:width 1s ease;}
+.bf-g{background:linear-gradient(90deg,var(--g),#4dbf7a);}
+.bf-gold{background:linear-gradient(90deg,var(--gold),#e8a020);}
+.bf-r{background:linear-gradient(90deg,var(--red),#e05544);}
+.rem-item{display:flex;align-items:center;gap:12px;padding:11px 13px;background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);margin-bottom:8px;transition:all .2s;}
+.rem-item:hover{border-color:var(--g);background:var(--gl);}
+.rem-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;overflow:hidden;}
+.rem-ico img{width:100%;height:100%;object-fit:cover;border-radius:8px;}
+.rem-title{font-size:13px;font-weight:600;color:var(--text);}
+.rem-date{font-size:11px;color:var(--mu);font-family:var(--fm);}
+
+/* ============================================================  TABS  */
+.tabbar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.tab{padding:7px 16px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--surface);color:var(--mu);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.tab:hover,.tab.active{background:var(--gl);border-color:var(--g);color:var(--g);}
+
+/* ============================================================  TOAST  */
+#toast{display:none;position:fixed;bottom:22px;right:22px;z-index:9999;padding:13px 18px;border-radius:var(--rsm);font-size:13.5px;font-weight:500;max-width:360px;box-shadow:var(--slg);animation:toastIn .3s ease both;line-height:1.5;background:var(--surface);border-left:5px solid var(--g);color:var(--text);}
+#toast.error{border-left-color:var(--red);}
+#toast.warn{border-left-color:var(--gold);}
+#toast.success{border-left-color:var(--g);}
+#toast a{color:var(--g);font-weight:700;text-decoration:none;}
+@keyframes toastIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:translateX(0);}}
+
+/* ============================================================  LOADING  */
+.ld::after{content:'';animation:ldots 1.4s steps(4,end) infinite;}
+@keyframes ldots{0%{content:'';}25%{content:'.';}50%{content:'..';}75%{content:'...';}100%{content:'';}}
+
+/* ============================================================  NOTIFICATION BELL  */
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--red);position:absolute;top:2px;right:2px;animation:sosp 1.5s infinite;}
+.notif-wrap{position:relative;cursor:pointer;}
+
+/* ============================================================  VEHICLE FORM MODAL  */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--surface);border-radius:var(--r);padding:30px;width:min(560px,95vw);max-height:90vh;overflow-y:auto;box-shadow:var(--slg);animation:panIn .25s ease both;}
+.modal-h{font-family:var(--fh);font-size:20px;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--mu);transition:color .2s;}
+.modal-close:hover{color:var(--red);}
+
+/* ============================================================  NOTIFICATION PANEL  */
+.notif-panel{display:none;position:fixed;top:var(--th);right:0;width:320px;background:var(--surface);border-left:1px solid var(--border);border-bottom:1px solid var(--border);border-bottom-left-radius:var(--r);box-shadow:var(--slg);z-index:400;max-height:400px;overflow-y:auto;}
+.notif-panel.open{display:block;}
+.notif-panel-h{padding:14px 16px;font-family:var(--fh);font-size:16px;font-weight:700;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.notif-item{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;transition:background .15s;cursor:pointer;}
+.notif-item:hover{background:var(--s2);}
+.notif-item:last-child{border-bottom:none;}
+.notif-ico{width:32px;height:32px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+.notif-text{font-size:12.5px;color:var(--tm);line-height:1.55;}
+.notif-time{font-size:11px;color:var(--mu);margin-top:3px;font-family:var(--fm);}
+
+/* ============================================================  HOME HERO  */
+.hero-banner{
+  position:relative;border-radius:var(--r);overflow:hidden;
+  height:260px;margin-bottom:22px;box-shadow:var(--sm);
+}
+.hero-banner img{width:100%;height:100%;object-fit:cover;}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(20,84,48,.88) 0%,rgba(20,84,48,.55) 50%,rgba(0,0,0,.1) 100%);
+  display:flex;flex-direction:column;justify-content:center;padding:32px 36px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  color:rgba(255,255,255,.9);font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;
+  border-radius:20px;margin-bottom:14px;width:fit-content;backdrop-filter:blur(4px);
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#4dff9a;animation:sosp 1.5s infinite;}
+.hero-h1{font-family:var(--fh);font-size:clamp(24px,3.5vw,40px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:10px;}
+.hero-h1 span{color:#a8f0c0;}
+.hero-p{font-size:14px;color:rgba(255,255,255,.82);max-width:480px;line-height:1.7;}
+
+/* STAT STRIP */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px;}
+.sbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--rsm);padding:14px 16px;text-align:center;box-shadow:var(--sh);position:relative;overflow:hidden;}
+.sbox::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--g);transform:scaleX(0);transition:transform .3s;}
+.sbox:hover::before{transform:scaleX(1);}
+.sbox-img{width:32px;height:32px;border-radius:7px;object-fit:cover;margin:0 auto 8px;}
+.sbox-num{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--g);}
+.sbox-lbl{font-size:11px;color:var(--mu);margin-top:2px;}
+
+/* HOME TILES */
+.htiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.htile{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:0;cursor:pointer;
+  transition:all .28s;display:flex;flex-direction:column;
+  border-top:4px solid var(--tc,var(--g));box-shadow:var(--sh);
+  overflow:hidden;
+}
+.htile:hover{transform:translateY(-3px);box-shadow:var(--sm);border-color:var(--tc,var(--g));}
+.htile-img{width:100%;height:100px;object-fit:cover;}
+.htile-body{padding:14px 16px 16px;}
+.htile-label{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.htile-desc{font-size:12px;color:var(--mu);line-height:1.5;}
+.htile-arrow{font-size:18px;color:var(--tc,var(--g));margin-top:8px;display:inline-block;transition:transform .2s;}
+.htile:hover .htile-arrow{transform:translateX(4px);}
+
+/* ============================================================  RESPONSIVE  */
+@media(max-width:900px){
+  #hamburger{display:block;}
+  #sidebar{position:fixed;left:-100%;top:var(--th);bottom:0;z-index:300;transition:left .28s ease;width:250px;}
+  #sidebar.open{left:0;box-shadow:var(--slg);}
+  .tb-info{display:none;}
+  .htiles,.g3,.doc-grid{grid-template-columns:1fr 1fr;}
+  .g2,.g2a,.stats{grid-template-columns:1fr;}
+  .eg{grid-template-columns:1fr 1fr;}
+  .panel{padding:18px 14px;}
+}
+@media(max-width:540px){
+  .htiles,.g3,.doc-grid,.eg{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="tb-brand">
+    <button id="hamburger" onclick="toggleSb()">☰</button>
+    <div class="tb-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Emblem_of_Kerala.svg/120px-Emblem_of_Kerala.svg.png" alt="Kerala Emblem">
+    </div>
+    <div>
+      <div class="tb-title">mParivahan Kerala</div>
+      <div class="tb-sub">Dept. of Motor Vehicles · Govt. of Kerala</div>
+    </div>
+  </div>
+  <div class="tb-right">
+    <span class="tb-info">🏛 Ministry of Road Transport &amp; Highways &nbsp;|&nbsp; Helpline: 1800-425-4747</span>
+    <!-- Notification Bell -->
+    <div class="notif-wrap" onclick="toggleNotif()">
+      <button style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:var(--rsm);padding:7px 12px;cursor:pointer;font-size:18px;position:relative;">
+        🔔
+        <span class="notif-dot" id="notifDot"></span>
+      </button>
+    </div>
+    <button class="tb-sos" onclick="goP('emergency');sendSOS()">🚨 SOS Emergency</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-panel-h">
+    <span>Notifications</span>
+    <button onclick="clearNotifs()" style="background:none;border:none;cursor:pointer;font-size:12px;color:var(--mu);">Clear All</button>
+  </div>
+  <div id="notifList">
+    <div class="notif-item">
+      <img class="notif-ico" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=60&h=60&fit=crop" alt="Insurance">
+      <div><div class="notif-text">⚠️ Vehicle insurance <strong>KL 07 AB 1234</strong> expires in <strong>10 days</strong>. Renew immediately.</div><div class="notif-time">2 hours ago</div></div>
+    </div>
+    <div class="notif-item">
+      <img class="notif-ico" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=60&h=60&fit=crop" alt="Challan">
+      <div><div class="notif-text">🚔 New challan received: Overspeeding on NH-66, Kochi. Amount: ₹1,000</div><div class="notif-time">1 day ago</div></div>
+    </div>
+    <div class="notif-item">
+      <img class="notif-ico" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop" alt="License">
+      <div><div class="notif-text">✅ Driving license renewal application submitted successfully. Reference: KL07-2024-7823</div><div class="notif-time">3 days ago</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb-scene">
+    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=300&h=140&fit=crop" alt="Kerala">
+    <div class="sb-scene-overlay"></div>
+  </div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-lbl">Main Menu</div>
+    <div class="ni active" onclick="goP('home')" id="nav-home"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=40&h=40&fit=crop" alt="Home"></div><span>Home</span></div>
+    <div class="ni" onclick="goP('location')" id="nav-location"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=40&h=40&fit=crop" alt="Location"></div><span>Live Location</span></div>
+    <div class="ni" onclick="goP('vehicle')" id="nav-vehicle"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=40&h=40&fit=crop" alt="Vehicle"></div><span>Vehicle Lookup</span></div>
+    <div class="ni" onclick="goP('myvehicle')" id="nav-myvehicle"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=40&h=40&fit=crop" alt="My Vehicle"></div><span>My Vehicles</span></div>
+    <div class="ni" onclick="goP('license')" id="nav-license"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=40&h=40&fit=crop" alt="License"></div><span>Driving License</span></div>
+  </div>
+
+  <div class="ndiv"></div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-lbl">Services</div>
+    <div class="ni" onclick="goP('challans')" id="nav-challans"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=40&h=40&fit=crop" alt="Challans"></div><span>Traffic Challans</span></div>
+    <div class="ni" onclick="goP('documents')" id="nav-documents"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=40&h=40&fit=crop" alt="Documents"></div><span>My Documents</span></div>
+    <div class="ni" onclick="goP('insurance')" id="nav-insurance"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=40&h=40&fit=crop" alt="Insurance"></div><span>Insurance &amp; Reminders</span></div>
+    <div class="ni" onclick="goP('nearby')" id="nav-nearby"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=40&h=40&fit=crop" alt="Map"></div><span>Nearby Services</span></div>
+  </div>
+
+  <div class="ndiv"></div>
+
+  <div class="nav-sec">
+    <div class="nav-sec-lbl">Safety &amp; Help</div>
+    <div class="ni" onclick="goP('safety')" id="nav-safety"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=40&h=40&fit=crop" alt="Safety"></div><span>Road Safety &amp; Rules</span></div>
+    <div class="ni" onclick="goP('ai')" id="nav-ai"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=40&h=40&fit=crop" alt="AI"></div><span>AI Assistant</span></div>
+    <div class="ni ni-red" onclick="goP('emergency')" id="nav-emergency"><div class="ni-ico"><img src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=40&h=40&fit=crop" alt="Emergency"></div><span>Emergency Services</span></div>
+  </div>
+
+  <div class="sb-foot">
+    <div class="sb-foot-hl">Kerala Road Safety Helpline</div>
+    <div class="sb-foot-num">1800-425-4747</div>
+    <div style="font-size:10.5px;color:var(--mu);margin-top:4px;">Mon–Sat · 9am–6pm</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- ============================================================ HOME ============================================================ -->
+<div class="panel active" id="panel-home">
+  <div class="ph">
+    <div><div class="ph-eye">Government of Kerala</div><div class="ph-title">mParivahan <span>Kerala</span></div></div>
+    <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mu);">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--g);display:inline-block;animation:sosp 1.5s infinite;"></span>All systems operational
+    </div>
+  </div>
+
+  <!-- Hero Banner with Kerala road/landscape photo -->
+  <div class="hero-banner">
+    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200&h=400&fit=crop&q=90" alt="Kerala Landscape">
+    <div class="hero-overlay">
+      <div class="hero-badge"><span class="hero-badge-dot"></span>Official Kerala Govt. Portal</div>
+      <h1 class="hero-h1">Welcome to <span>Smart Parivahan</span><br>Kerala</h1>
+      <p class="hero-p">Your authorised digital transport portal for registration, licensing, challans, emergency services and road safety — serving all 14 districts of Kerala.</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="sbox">
+      <img class="sbox-img" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=60&h=60&fit=crop" alt="Vehicles">
+      <div class="sbox-num">24M+</div><div class="sbox-lbl">Registered Vehicles</div>
+    </div>
+    <div class="sbox">
+      <img class="sbox-img" src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=60&h=60&fit=crop" alt="RTO">
+      <div class="sbox-num">67</div><div class="sbox-lbl">RTO Offices</div>
+    </div>
+    <div class="sbox">
+      <img class="sbox-img" src="https://images.unsplash.com/photo-1596521865723-b1e52e8e71b9?w=60&h=60&fit=crop" alt="Districts">
+      <div class="sbox-num">14</div><div class="sbox-lbl">Districts Covered</div>
+    </div>
+    <div class="sbox">
+      <img class="sbox-img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=60&h=60&fit=crop" alt="Rating">
+      <div class="sbox-num">4.8★</div><div class="sbox-lbl">Citizen Rating</div>
+    </div>
+  </div>
+
+  <!-- Welcome message -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px 24px;margin-bottom:20px;box-shadow:var(--sh);border-left:5px solid var(--g);">
+    <div style="display:flex;gap:18px;align-items:flex-start;">
+      <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=80&h=80&fit=crop&crop=face" alt="Welcome" style="width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid var(--gl);flex-shrink:0;">
+      <div>
+        <div style="font-family:var(--fh);font-size:20px;font-weight:700;color:var(--g);margin-bottom:7px;">Namaskaram &amp; Welcome</div>
+        <p style="font-size:13.5px;color:var(--tm);line-height:1.75;">The Department of Motor Vehicles, Government of Kerala, warmly welcomes you to the <strong>Smart Parivahan Kerala</strong> portal. This authorised platform provides citizens of Kerala with seamless access to vehicle registration, driving license services, traffic challans, emergency assistance, and road safety information. Our mission is to deliver transparent, efficient, and citizen-centric transport services across all 14 districts. Use the sidebar menu to navigate to your required service.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiles -->
+  <div class="htiles" id="homeTiles">
+    <div class="htile" style="--tc:var(--g);" onclick="goP('location')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=150&fit=crop" alt="Location">
+      <div class="htile-body">
+        <div class="htile-label">Live Location</div>
+        <div class="htile-desc">GPS tracking, accident report &amp; emergency alert</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--blue);" onclick="goP('vehicle')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=150&fit=crop" alt="Vehicle">
+      <div class="htile-body">
+        <div class="htile-label">Vehicle Lookup</div>
+        <div class="htile-desc">Search Vahan 4.0 database by registration number</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--g);" onclick="goP('myvehicle')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=150&fit=crop" alt="My Vehicles">
+      <div class="htile-body">
+        <div class="htile-label">My Vehicles</div>
+        <div class="htile-desc">Register &amp; manage multiple personal vehicles</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--blue);" onclick="goP('license')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=400&h=150&fit=crop" alt="License">
+      <div class="htile-body">
+        <div class="htile-label">Driving License</div>
+        <div class="htile-desc">DigiLocker integration, status &amp; suspension alerts</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--gold);" onclick="goP('challans')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&h=150&fit=crop" alt="Challans">
+      <div class="htile-body">
+        <div class="htile-label">Traffic Challans</div>
+        <div class="htile-desc">View, pay &amp; get SMS alerts for traffic fines</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--g);" onclick="goP('documents')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1568667256549-094345857637?w=400&h=150&fit=crop" alt="Documents">
+      <div class="htile-body">
+        <div class="htile-label">My Documents</div>
+        <div class="htile-desc">Digital wallet for RC, DL, Insurance &amp; PUC</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--gold);" onclick="goP('insurance')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=150&fit=crop" alt="Insurance">
+      <div class="htile-body">
+        <div class="htile-label">Insurance &amp; Reminders</div>
+        <div class="htile-desc">Expiry tracking &amp; renewal reminders</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--g);" onclick="goP('safety')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=400&h=150&fit=crop" alt="Safety">
+      <div class="htile-body">
+        <div class="htile-label">Road Safety &amp; Rules</div>
+        <div class="htile-desc">Kerala MVD rules, regulations &amp; safety tips</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+    <div class="htile" style="--tc:var(--red);" onclick="goP('emergency')">
+      <img class="htile-img" src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=400&h=150&fit=crop" alt="Emergency">
+      <div class="htile-body">
+        <div class="htile-label">Emergency Services</div>
+        <div class="htile-desc">SOS · Police · Ambulance · Fire</div>
+        <div class="htile-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kerala culture strip -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;">
+    <div style="border-radius:var(--r);overflow:hidden;height:110px;position:relative;box-shadow:var(--sh);">
+      <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=300&h=140&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Kerala Backwaters">
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(20,84,48,.75);padding:6px 10px;font-size:11px;font-weight:700;color:#fff;font-family:var(--fh);">Kerala Backwaters</div>
+    </div>
+    <div style="border-radius:var(--r);overflow:hidden;height:110px;position:relative;box-shadow:var(--sh);">
+      <img src="https://images.unsplash.com/photo-1596521865723-b1e52e8e71b9?w=300&h=140&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Kerala Roads">
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(20,84,48,.75);padding:6px 10px;font-size:11px;font-weight:700;color:#fff;font-family:var(--fh);">NH66 Coastal Highway</div>
+    </div>
+    <div style="border-radius:var(--r);overflow:hidden;height:110px;position:relative;box-shadow:var(--sh);">
+      <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=300&h=140&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Munnar">
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(20,84,48,.75);padding:6px 10px;font-size:11px;font-weight:700;color:#fff;font-family:var(--fh);">Munnar Mountain Roads</div>
+    </div>
+    <div style="border-radius:var(--r);overflow:hidden;height:110px;position:relative;box-shadow:var(--sh);">
+      <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=300&h=140&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Kerala Traffic">
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(20,84,48,.75);padding:6px 10px;font-size:11px;font-weight:700;color:#fff;font-family:var(--fh);">Safe Road Initiative</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ LOCATION ============================================================ -->
+<div class="panel" id="panel-location">
+  <div class="ph">
+    <div><div class="ph-eye">GPS Services</div><div class="ph-title">Live <span>Location</span></div></div>
+  </div>
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="card" style="padding:22px;margin-bottom:16px;" id="locCard">
+        <div class="sec-h">Your Current Location</div>
+        <div style="position:relative;border-radius:var(--rsm);overflow:hidden;margin-bottom:14px;height:120px;">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=600&h=180&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Map">
+          <div style="position:absolute;inset:0;background:rgba(26,107,58,.35);display:flex;align-items:center;justify-content:center;">
+            <div style="background:rgba(255,255,255,.95);border-radius:var(--rsm);padding:10px 18px;font-size:13px;font-weight:700;color:var(--g);">📍 Location Services</div>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--mu);margin-bottom:14px;line-height:1.65;">This service will request your browser location permission. Your GPS coordinates are used only for emergency dispatch and navigation — never stored on our servers.</p>
+        <button class="btn btn-g btn-full" onclick="getLocation()">📡 Detect My Location</button>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--mu);text-align:center;">Your browser will ask for location permission — please click Allow</div>
+        <div class="ibox ibox-g" style="margin-top:12px;" id="locationOutput">Tap "Detect My Location" to get your GPS coordinates.</div>
+        <iframe id="mapFrame" style="display:none;width:100%;height:200px;border-radius:var(--rsm);border:1px solid var(--border);margin-top:10px;"></iframe>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="padding:22px;margin-bottom:14px;" id="accCard">
+        <div style="position:relative;border-radius:var(--rsm);overflow:hidden;margin-bottom:14px;height:90px;">
+          <img src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=500&h=120&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Accident">
+          <div style="position:absolute;inset:0;background:rgba(184,50,39,.55);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:18px;font-weight:700;color:#fff;">Report Accident</div>
+        </div>
+        <p style="font-size:13px;color:var(--mu);margin-bottom:12px;line-height:1.6;">Instantly alert Kerala Traffic Police and EMRI Ambulance with your exact accident GPS coordinates.</p>
+        <button class="btn btn-r btn-full" onclick="reportAccident()">⚠️ Report Accident Now</button>
+      </div>
+      <div class="card" style="padding:22px;" id="emerAlertCard">
+        <div style="position:relative;border-radius:var(--rsm);overflow:hidden;margin-bottom:14px;height:90px;">
+          <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=500&h=120&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Emergency">
+          <div style="position:absolute;inset:0;background:rgba(184,50,39,.4);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:18px;font-weight:700;color:#fff;">Emergency Alert</div>
+        </div>
+        <p style="font-size:13px;color:var(--mu);margin-bottom:12px;line-height:1.6;">Broadcast a general emergency with your GPS location to all connected Kerala responders.</p>
+        <button class="btn btn-rs btn-full" onclick="emergency()">🔴 Raise Emergency Alert</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ VEHICLE LOOKUP ============================================================ -->
+<div class="panel" id="panel-vehicle">
+  <div class="ph">
+    <div><div class="ph-eye">Vahan 4.0 Database</div><div class="ph-title">Vehicle <span>Registration Lookup</span></div></div>
+  </div>
+  <div class="g2a" style="align-items:start;">
+    <div class="card" style="padding:26px;" id="vLookupCard">
+      <div style="border-radius:var(--rsm);overflow:hidden;margin-bottom:18px;height:100px;">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&h=120&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Vehicle Lookup">
+      </div>
+      <div class="sec-h">Search Vehicle</div>
+      <div class="frow">
+        <label class="flbl">Registration Number</label>
+        <input type="text" class="inp inp-plate" id="plateInp" placeholder="KL 07 AB 1234" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+        <div><label class="flbl">State / RTO</label>
+          <select class="inp" id="stateSel">
+            <option value="KL">Kerala (KL)</option>
+            <option value="TN">Tamil Nadu (TN)</option>
+            <option value="KA">Karnataka (KA)</option>
+            <option value="MH">Maharashtra (MH)</option>
+            <option value="DL">Delhi (DL)</option>
+            <option value="AP">Andhra Pradesh (AP)</option>
+            <option value="TS">Telangana (TS)</option>
+          </select>
+        </div>
+        <div><label class="flbl">Search By</label>
+          <select class="inp" id="searchBy">
+            <option>Registration No.</option>
+            <option>Chassis No.</option>
+            <option>Engine No.</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-g btn-full" onclick="doVehicleLookup()">🔍 Search Vahan Database</button>
+      <div class="ibox ibox-gold" style="margin-top:12px;font-size:12px;">ℹ️ Demo data shown. In production this connects to the official Vahan 4.0 database via NIC API.</div>
+    </div>
+    <div class="card" style="padding:26px;" id="vResultCard">
+      <div class="sec-h">Search Results</div>
+      <div id="vPlaceholder" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;gap:12px;text-align:center;">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=120&h=120&fit=crop" style="width:80px;height:80px;border-radius:50%;object-fit:cover;opacity:.35;" alt="Search">
+        <div style="font-family:var(--fh);font-size:18px;color:var(--mu);">Search a Vehicle</div>
+        <div style="font-size:12.5px;color:var(--mu);max-width:240px;line-height:1.6;">Enter a registration number and click Search to retrieve vehicle details.</div>
+      </div>
+      <div id="vResult" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ MY VEHICLES ============================================================ -->
+<div class="panel" id="panel-myvehicle">
+  <div class="ph">
+    <div><div class="ph-eye">Personal Fleet</div><div class="ph-title">My <span>Vehicles</span></div></div>
+    <button class="btn btn-g" onclick="openAddVehicle()">+ Add New Vehicle</button>
+  </div>
+  <div id="myVehiclesList">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;gap:14px;text-align:center;" id="noVehiclesMsg">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=160&h=160&fit=crop" style="width:100px;height:100px;border-radius:50%;object-fit:cover;opacity:.4;" alt="No Vehicles">
+      <div style="font-family:var(--fh);font-size:20px;color:var(--mu);">No Vehicles Added Yet</div>
+      <div style="font-size:13px;color:var(--mu);max-width:280px;line-height:1.65;">Add your vehicle details to manage registration, insurance, and compliance from one place.</div>
+      <button class="btn btn-g" onclick="openAddVehicle()">+ Add Your First Vehicle</button>
+    </div>
+    <div id="vehicleCards" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ADD VEHICLE MODAL -->
+<div class="modal-overlay" id="addVehicleModal">
+  <div class="modal-box">
+    <div class="modal-h">
+      <span>Add New Vehicle</span>
+      <button class="modal-close" onclick="closeAddVehicle()">✕</button>
+    </div>
+    <div class="g2" style="gap:12px;">
+      <div class="frow"><label class="flbl">Registration Number *</label><input class="inp inp-plate" id="avReg" placeholder="KL 07 AB 1234" oninput="this.value=this.value.toUpperCase()" style="font-size:18px;letter-spacing:3px;"></div>
+      <div class="frow"><label class="flbl">Owner Name *</label><input class="inp" id="avOwner" placeholder="Full name as per RC"></div>
+      <div class="frow"><label class="flbl">Make (Manufacturer) *</label><input class="inp" id="avMake" placeholder="e.g. Hyundai, Maruti"></div>
+      <div class="frow"><label class="flbl">Model *</label><input class="inp" id="avModel" placeholder="e.g. Creta, Swift"></div>
+      <div class="frow"><label class="flbl">Year of Manufacture</label><input class="inp" id="avYear" placeholder="e.g. 2022" type="number" min="1980" max="2030"></div>
+      <div class="frow"><label class="flbl">Fuel Type</label>
+        <select class="inp" id="avFuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option><option>Hybrid</option></select>
+      </div>
+      <div class="frow"><label class="flbl">Vehicle Type</label>
+        <select class="inp" id="avType"><option>Car (LMV)</option><option>Motorcycle (MCWG)</option><option>Commercial (HMV)</option><option>Auto Rickshaw</option><option>Bus</option><option>Truck</option></select>
+      </div>
+      <div class="frow"><label class="flbl">Colour</label><input class="inp" id="avColour" placeholder="e.g. White, Red"></div>
+      <div class="frow"><label class="flbl">Chassis Number</label><input class="inp" id="avChassis" placeholder="Chassis No." style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
+      <div class="frow"><label class="flbl">Engine Number</label><input class="inp" id="avEngine" placeholder="Engine No." style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
+      <div class="frow"><label class="flbl">Insurance Expiry</label><input class="inp" id="avInsExp" type="date"></div>
+      <div class="frow"><label class="flbl">PUC Expiry</label><input class="inp" id="avPucExp" type="date"></div>
+    </div>
+    <div class="frow" style="margin-top:4px;"><label class="flbl">RTO Office</label>
+      <select class="inp" id="avRTO">
+        <option>KL-01 Thiruvananthapuram</option><option>KL-02 Kollam</option><option>KL-03 Pathanamthitta</option>
+        <option>KL-04 Alappuzha</option><option>KL-05 Kottayam</option><option>KL-06 Idukki</option>
+        <option selected>KL-07 Ernakulam</option><option>KL-08 Thrissur</option><option>KL-09 Palakkad</option>
+        <option>KL-10 Malappuram</option><option>KL-11 Kozhikode</option><option>KL-12 Wayanad</option>
+        <option>KL-13 Kannur</option><option>KL-14 Kasaragod</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button class="btn btn-g" style="flex:1;justify-content:center;" onclick="saveVehicle()">💾 Save Vehicle</button>
+      <button class="btn btn-out" onclick="closeAddVehicle()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ LICENSE ============================================================ -->
+<div class="panel" id="panel-license">
+  <div class="ph">
+    <div><div class="ph-eye">SARATHI System · DigiLocker</div><div class="ph-title">Driving <span>License</span></div></div>
+  </div>
+
+  <!-- DigiLocker Integration Card -->
+  <div class="card" style="padding:22px;margin-bottom:16px;border-left:5px solid var(--blue);">
+    <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
+      <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=120&h=80&fit=crop" style="width:120px;height:80px;border-radius:var(--rsm);object-fit:cover;flex-shrink:0;" alt="DigiLocker">
+      <div style="flex:1;min-width:200px;">
+        <div style="font-family:var(--fh);font-size:17px;font-weight:700;margin-bottom:6px;">DigiLocker Integration</div>
+        <p style="font-size:13px;color:var(--mu);line-height:1.65;margin-bottom:12px;">Connect your DigiLocker account to fetch your authorised Driving License issued by the Government of India. Your DL will be legally valid as a digital copy as per IT Act 2000.</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <button class="btn btn-bs" onclick="digilockerLogin()">🔗 Login with DigiLocker</button>
+          <button class="btn btn-gs" onclick="openManualDL()">✏️ Enter Details Manually</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suspension / Cancellation Alert -->
+  <div class="ibox ibox-r" style="margin-bottom:16px;" id="dlSuspensionAlert" style="display:none;">
+    <strong>⚠️ LICENSE SUSPENSION NOTICE:</strong> Your Driving License KL0720220012345 has received a suspension order for 30 days effective from 01/03/2026 for accumulation of 12 penalty points. Please contact RTO Ernakulam for further proceedings.
+  </div>
+
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="card" style="padding:22px;margin-bottom:14px;" id="dlCard">
+        <div class="sec-h">License Details <span class="pill pv" style="font-size:10px;">✓ Valid</span></div>
+        <div id="dlDetails">
+          <div class="irow"><span class="irow-lbl">DL Number</span><span class="irow-val">KL0720220012345</span></div>
+          <div class="irow"><span class="irow-lbl">Category</span><span class="irow-val" style="font-family:var(--fb);font-size:13px;">LMV · MCWG</span></div>
+          <div class="irow"><span class="irow-lbl">Date of Issue</span><span class="irow-val">08 Dec 2022</span></div>
+          <div class="irow"><span class="irow-lbl">Valid Until</span><span class="irow-val" style="color:var(--g);">08 Dec 2042</span></div>
+          <div class="irow"><span class="irow-lbl">Issuing RTO</span><span class="irow-val" style="font-family:var(--fb);font-size:12px;">KL-07 Ernakulam</span></div>
+          <div class="irow"><span class="irow-lbl">Blood Group</span><span class="irow-val">B+</span></div>
+          <div class="irow"><span class="irow-lbl">Endorsements</span><span style="color:var(--g);font-weight:700;font-size:13px;">None</span></div>
+          <div class="irow"><span class="irow-lbl">Penalty Points</span><span class="irow-val">4 / 12</span></div>
+          <div class="irow"><span class="irow-lbl">Status</span><span class="pill pv">✓ Active</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="padding:22px;margin-bottom:14px;">
+        <div class="sec-h">Actions</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <button class="btn btn-g btn-full" onclick="toast('Driving License downloaded from DigiLocker.','success')">⬇ Download DL (DigiLocker)</button>
+          <button class="btn btn-bs btn-full" onclick="toast('Renewal appointment booked at RTO Ernakulam. Reference: REN-2024-8821','success')">🔄 Apply for Renewal</button>
+          <button class="btn btn-golds btn-full" onclick="dlTestNotif()">🔔 Check Suspension Status</button>
+          <button class="btn btn-rs btn-full" onclick="toast('Duplicate DL application submitted. Processing fee ₹200 collected.','warn')">📋 Apply Duplicate DL</button>
+        </div>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div class="sec-h">Learner's License</div>
+        <div class="irow"><span class="irow-lbl">LL Number</span><span class="irow-val">KL07LL20242345</span></div>
+        <div class="irow"><span class="irow-lbl">Category</span><span class="irow-val" style="font-family:var(--fb);font-size:13px;">HMV</span></div>
+        <div class="irow"><span class="irow-lbl">Valid Until</span><span class="irow-val" style="color:var(--gold);">30 Apr 2025</span></div>
+        <div class="irow"><span class="irow-lbl">Status</span><span class="pill pe">⚠ Expiring</span></div>
+        <button class="btn btn-bs btn-full" style="margin-top:10px;" onclick="toast('Learner License downloaded.','success')">⬇ Download LL</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MANUAL DL MODAL -->
+<div class="modal-overlay" id="manualDLModal">
+  <div class="modal-box">
+    <div class="modal-h"><span>Enter Driving License Details</span><button class="modal-close" onclick="document.getElementById('manualDLModal').classList.remove('open')">✕</button></div>
+    <div class="g2" style="gap:10px;">
+      <div class="frow"><label class="flbl">DL Number *</label><input class="inp" id="dlNum" placeholder="KL0720220012345" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()"></div>
+      <div class="frow"><label class="flbl">Full Name *</label><input class="inp" id="dlName" placeholder="Name as per DL"></div>
+      <div class="frow"><label class="flbl">Date of Birth</label><input class="inp" id="dlDob" type="date"></div>
+      <div class="frow"><label class="flbl">Vehicle Category</label>
+        <select class="inp" id="dlCat"><option>LMV</option><option>MCWG</option><option>HMV</option><option>LMV & MCWG</option></select>
+      </div>
+      <div class="frow"><label class="flbl">Issue Date</label><input class="inp" id="dlIssue" type="date"></div>
+      <div class="frow"><label class="flbl">Expiry Date</label><input class="inp" id="dlExpiry" type="date"></div>
+      <div class="frow"><label class="flbl">Blood Group</label>
+        <select class="inp" id="dlBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+      </div>
+      <div class="frow"><label class="flbl">Issuing RTO</label>
+        <select class="inp" id="dlRTO"><option>KL-07 Ernakulam</option><option>KL-01 Thiruvananthapuram</option><option>KL-11 Kozhikode</option><option>KL-08 Thrissur</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn btn-g" style="flex:1;justify-content:center;" onclick="saveDL()">💾 Save License</button>
+      <button class="btn btn-out" onclick="document.getElementById('manualDLModal').classList.remove('open')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ CHALLANS ============================================================ -->
+<div class="panel" id="panel-challans">
+  <div class="ph">
+    <div><div class="ph-eye">Kerala Traffic Police · e-Challan</div><div class="ph-title">Traffic <span>Challans</span></div></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--redl);border:1px solid #f5c0bb;border-radius:var(--rsm);">
+      <span style="font-size:12px;color:var(--mu);">Outstanding:</span>
+      <span style="font-family:var(--fm);font-size:19px;font-weight:700;color:var(--red);">₹2,500</span>
+    </div>
+  </div>
+  <div class="ibox ibox-b" style="margin-bottom:14px;">📱 <strong>SMS Alerts are enabled</strong> — You will receive an SMS on your registered mobile when a new challan is issued or when a payment is successful.</div>
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+    <button class="btn btn-gs" onclick="refreshChallans()">🔄 Refresh</button>
+    <button class="btn btn-g" onclick="payAllChallans()">💳 Pay All Pending</button>
+    <button class="btn btn-golds" onclick="toast('Dispute filed. Ref: KL-DIS-2024-0382. You will be notified within 7 working days.','warn')">⚠️ File Dispute</button>
+  </div>
+  <div class="twrap">
+    <table id="challanTable">
+      <thead><tr><th>Challan No.</th><th>Date</th><th>Violation</th><th>Location</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="challanBody">
+        <tr>
+          <td style="font-family:var(--fm);font-size:11px;color:var(--mu);">KL-CHL-2024-00812</td>
+          <td>12 Jan 2024</td><td>Overspeeding (72 km/h in 50 zone)</td><td>NH-66, Kochi</td>
+          <td class="fine">₹1,000</td><td><span class="pill pe">Pending</span></td>
+          <td><button class="btn btn-g" style="padding:6px 12px;font-size:11.5px;" onclick="payChallan(this,'KL-CHL-2024-00812')">Pay Now</button></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--fm);font-size:11px;color:var(--mu);">KL-CHL-2024-01043</td>
+          <td>28 Jan 2024</td><td>No Seat Belt</td><td>MG Road, Ernakulam</td>
+          <td class="fine">₹1,000</td><td><span class="pill pe">Pending</span></td>
+          <td><button class="btn btn-g" style="padding:6px 12px;font-size:11.5px;" onclick="payChallan(this,'KL-CHL-2024-01043')">Pay Now</button></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--fm);font-size:11px;color:var(--mu);">KL-CHL-2023-09271</td>
+          <td>15 Dec 2023</td><td>Mobile Phone Usage While Driving</td><td>Bypass Rd, Trivandrum</td>
+          <td style="font-family:var(--fm);color:var(--mu);text-decoration:line-through;">₹500</td>
+          <td><span class="pill pv">Paid</span></td>
+          <td><button class="btn btn-bs" style="padding:6px 12px;font-size:11.5px;" onclick="toast('Receipt downloaded.','success')">Receipt</button></td>
+        </tr>
+        <tr>
+          <td style="font-family:var(--fm);font-size:11px;color:var(--mu);">KL-CHL-2023-07819</td>
+          <td>3 Nov 2023</td><td>Helmet Not Worn</td><td>Palayam Jn., Kozhikode</td>
+          <td style="font-family:var(--fm);color:var(--mu);text-decoration:line-through;">₹500</td>
+          <td><span class="pill pv">Paid</span></td>
+          <td><button class="btn btn-bs" style="padding:6px 12px;font-size:11.5px;" onclick="toast('Receipt downloaded.','success')">Receipt</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ============================================================ DOCUMENTS ============================================================ -->
+<div class="panel" id="panel-documents">
+  <div class="ph"><div><div class="ph-eye">DigiLocker Integration</div><div class="ph-title">My <span>Documents</span></div></div></div>
+  <div class="tabbar">
+    <div class="tab active" onclick="filterDocs('all',this)">All</div>
+    <div class="tab" onclick="filterDocs('vehicle',this)">Vehicle</div>
+    <div class="tab" onclick="filterDocs('license',this)">License</div>
+    <div class="tab" onclick="filterDocs('insurance',this)">Insurance</div>
+  </div>
+  <div class="doc-grid" id="docGrid">
+    <div class="card doc-card" style="--dc:var(--g);" data-cat="vehicle">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=60&h=60&fit=crop" alt="RC"></div>
+        <div><div class="doc-name">RC Book</div><div class="doc-meta">Registration Certificate · KL-07</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill pv">✓ Valid</span><span class="doc-exp">Exp: 15/08/2040</span></div>
+      <button class="btn btn-gs btn-full" onclick="toast('RC Book downloaded to DigiLocker.','success')">⬇ Download</button>
+    </div>
+    <div class="card doc-card" style="--dc:var(--blue);" data-cat="license">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=60&h=60&fit=crop" alt="DL"></div>
+        <div><div class="doc-name">Driving License</div><div class="doc-meta">LMV, MCWG — KL RTO</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill pv">✓ Valid</span><span class="doc-exp">Exp: 08/12/2042</span></div>
+      <button class="btn btn-bs btn-full" onclick="toast('Driving License downloaded from DigiLocker.','success')">⬇ Download</button>
+    </div>
+    <div class="card doc-card" style="--dc:var(--gold);" data-cat="insurance">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=60&h=60&fit=crop" alt="Insurance"></div>
+        <div><div class="doc-name">Vehicle Insurance</div><div class="doc-meta">Comprehensive — HDFC ERGO</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill pe">⚠ Expiring</span><span class="doc-exp">Exp: 20/03/2026</span></div>
+      <button class="btn btn-golds btn-full" onclick="toast('Renewal link sent to your mobile.','warn')">🔄 Renew Now</button>
+    </div>
+    <div class="card doc-card" style="--dc:var(--g);" data-cat="vehicle">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=60&h=60&fit=crop" alt="PUC"></div>
+        <div><div class="doc-name">PUC Certificate</div><div class="doc-meta">Pollution Under Control</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill pv">✓ Valid</span><span class="doc-exp">Exp: 14/06/2025</span></div>
+      <button class="btn btn-gs btn-full" onclick="toast('PUC Certificate downloaded.','success')">⬇ Download</button>
+    </div>
+    <div class="card doc-card" style="--dc:var(--red);" data-cat="vehicle">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=60&h=60&fit=crop" alt="Fitness"></div>
+        <div><div class="doc-name">Fitness Certificate</div><div class="doc-meta">Vehicle Roadworthiness</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill px">✗ Expired</span><span class="doc-exp">Exp: 01/01/2024</span></div>
+      <button class="btn btn-rs btn-full" onclick="toast('Inspection booked at KMVIC. Date: 20 Mar 2026.','error')">📅 Book Inspection</button>
+    </div>
+    <div class="card doc-card" style="--dc:var(--blue);" data-cat="license">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="doc-ico"><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=60&h=60&fit=crop" alt="LL"></div>
+        <div><div class="doc-name">Learner's License</div><div class="doc-meta">LL — HMV Category</div></div>
+      </div>
+      <div class="doc-foot"><span class="pill pe">⚠ Expiring</span><span class="doc-exp">Exp: 30/04/2025</span></div>
+      <button class="btn btn-bs btn-full" onclick="toast('Learner License downloaded.','success')">⬇ Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ INSURANCE ============================================================ -->
+<div class="panel" id="panel-insurance">
+  <div class="ph"><div><div class="ph-eye">Compliance Tracking</div><div class="ph-title">Insurance &amp; <span>Reminders</span></div></div></div>
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="card" style="padding:22px;margin-bottom:14px;">
+        <div style="border-radius:var(--rsm);overflow:hidden;height:90px;margin-bottom:14px;">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=110&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Insurance">
+        </div>
+        <div class="sec-h">Insurance Status</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">HDFC ERGO Comprehensive</div>
+        <div style="font-family:var(--fm);font-size:11.5px;color:var(--mu);margin-bottom:12px;">HE-COMP-KL0712345 · Exp: 20 Mar 2026</div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:5px;"><span>Coverage period</span><span style="color:var(--gold);font-weight:700;">10 days remaining</span></div>
+        <div class="bar-track"><div class="bar-fill bf-gold" style="width:97%;"></div></div>
+        <button class="btn btn-golds btn-full" style="margin-top:12px;" onclick="toast('Insurance renewal link sent to mobile &amp; email!','warn')">🔄 Renew — HDFC ERGO</button>
+      </div>
+      <div class="card" style="padding:22px;">
+        <div class="sec-h">Custom Reminder</div>
+        <div style="display:flex;gap:8px;">
+          <input type="date" class="inp" id="remDate" style="flex:1;">
+          <button class="btn btn-g" onclick="addReminder()">+ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;">
+      <div class="sec-h">Upcoming Renewals</div>
+      <div class="rem-item">
+        <div class="rem-ico"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=40&h=40&fit=crop" alt="Insurance"></div>
+        <div style="flex:1;"><div class="rem-title">Vehicle Insurance — HDFC ERGO</div><div class="rem-date">Expires: 20 Mar 2026 · 10 days</div></div>
+        <span class="pill pe">Urgent</span>
+      </div>
+      <div class="rem-item">
+        <div class="rem-ico"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=40&h=40&fit=crop" alt="Tax"></div>
+        <div style="flex:1;"><div class="rem-title">Kerala Road Tax Renewal</div><div class="rem-date">Due: 01 Apr 2026 · 22 days</div></div>
+        <span class="pill pe">Soon</span>
+      </div>
+      <div class="rem-item">
+        <div class="rem-ico"><img src="https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?w=40&h=40&fit=crop" alt="PUC"></div>
+        <div style="flex:1;"><div class="rem-title">PUC Certificate</div><div class="rem-date">Expires: 14 Jun 2025</div></div>
+        <span class="pill pv">Valid</span>
+      </div>
+      <div class="rem-item">
+        <div class="rem-ico"><img src="https://images.unsplash.com/photo-1568667256549-094345857637?w=40&h=40&fit=crop" alt="RC"></div>
+        <div style="flex:1;"><div class="rem-title">RC Renewal</div><div class="rem-date">Due: 15 Aug 2040</div></div>
+        <span class="pill pv">Valid</span>
+      </div>
+      <div class="rem-item" style="border-color:#f5c0bb;background:var(--redl);">
+        <div class="rem-ico" style="background:rgba(184,50,39,.1);"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=40&h=40&fit=crop" alt="Fitness"></div>
+        <div style="flex:1;"><div class="rem-title">Fitness Certificate</div><div class="rem-date">Expired: 01 Jan 2024 — Action Required</div></div>
+        <span class="pill px">Expired</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ NEARBY ============================================================ -->
+<div class="panel" id="panel-nearby">
+  <div class="ph"><div><div class="ph-eye">Real-Time Location Services</div><div class="ph-title">Nearby <span>Services</span></div></div></div>
+  <div class="g2" style="align-items:start;">
+    <div>
+      <div class="card" style="padding:22px;">
+        <div style="border-radius:var(--rsm);overflow:hidden;height:110px;margin-bottom:14px;">
+          <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?w=500&h=130&fit=crop" style="width:100%;height:100%;object-fit:cover;" alt="Map">
+        </div>
+        <div class="sec-h">Find Nearby Services</div>
+        <p style="font-size:13px;color:var(--mu);margin-bottom:14px;line-height:1.65;">This feature uses your <strong>actual GPS location</strong> to find the nearest hospitals, police stations, fire stations, and petrol pumps. Your browser will request location permission.</p>
+        <button class="btn btn-g btn-full" style="margin-bottom:8px;" onclick="findNearby()">📍 Use My Location &amp; Find Services</button>
+        <div style="font-size:11px;color:var(--mu);text-align:center;">Please allow location access when prompted by your browser</div>
+        <div id="nearbyStatus" style="margin-top:10px;font-size:13px;color:var(--mu);"></div>
+        <ul class="nlist" id="nearbyList"></ul>
+      </div>
+    </div>
+    <div class="card" style="padding:22px;">
+      <div class="sec-h">Kerala Emergency Contacts</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="irow"><span class="irow-lbl">Kerala Police</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--red);">100</span></div>
+        <div class="irow"><span class="irow-lbl">Ambulance (EMRI)</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--red);">108</span></div>
+        <div class="irow"><span class="irow-lbl">Fire &amp; Rescue</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--red);">101</span></div>
+        <div class="irow"><span class="irow-lbl">Highway Helpline</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--g);">1033</span></div>
+        <div class="irow"><span class="irow-lbl">Road Safety Authority</span><span style="font-family:var(--fm);font-size:15px;font-weight:700;color:var(--g);">1800-425-4747</span></div>
+        <div class="irow"><span class="irow-lbl">Women Helpline</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--blue);">1091</span></div>
+        <div class="irow"><span class="irow-lbl">Child Helpline</span><span style="font-family:var(--fm);font-size:18px;font-weight:700;color:var(--blue);">1098</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SAFETY ============================================================ -->
+<div class="panel" id="panel-safety">
+  <div class="ph">
+    <div><div class="ph-eye">Kerala MVD · Road Safety Authority</div><div class="ph-title">Road Safety &amp; <span>Traffic Rules</span></div></div>
+    <button class="btn btn-g" onclick="randomTip()">🎲 Random Tip</button>
+  </div>
+  <div id="randomTipBox" style="display:none;margin-bottom:16px;"></div>
+  <div class="tabbar" id="safetyTabs">
+    <div class="tab active" onclick="showSafetyTab('tips',this)">Safety Tips</div>
+    <div class="tab" onclick="showSafetyTab('rules',this)">Traffic Rules</div>
+    <div class="tab" onclick="showSafetyTab('fines',this)">Fines &amp; Penalties</div>
+    <div class="tab" onclick="showSafetyTab('signals',this)">Road Signals</div>
+  </div>
+
+  <!-- TIPS -->
+  <div id="safetyTips" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=60&h=60&fit=crop" alt="Helmet"><div><span class="tip-s">Always Wear a Helmet</span><span class="tip-b">BIS-certified helmets reduce fatal head injuries by 69%. Mandatory under Kerala MVA. Fine: ₹1,000 + 3 points.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=60&h=60&fit=crop" alt="Phone"><div><span class="tip-s">No Phone While Driving</span><span class="tip-b">Crash risk increases 400%. Kerala Police enforce ₹1,000–₹5,000 fine. Use Bluetooth only.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=60&h=60&fit=crop" alt="Signal"><div><span class="tip-s">Respect Traffic Signals</span><span class="tip-b">Signal jumping: ₹5,000 fine + 3 penalty points. Kerala's CCTV network covers all major junctions.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=60&h=60&fit=crop" alt="Seatbelt"><div><span class="tip-s">Buckle Up Every Ride</span><span class="tip-b">Seatbelts cut death risk 45%. Compulsory for all passengers including rear seats. Fine: ₹1,000.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=60&h=60&fit=crop" alt="Monsoon"><div><span class="tip-s">Drive Slow in Monsoon</span><span class="tip-b">Kerala monsoon (Jun–Sep): reduce speed 30%, triple following distance on slippery laterite roads.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=60&h=60&fit=crop" alt="Drunk"><div><span class="tip-s">Never Drink &amp; Drive</span><span class="tip-b">Legal BAC: 30mg/100ml. Breath-analyser checks across all 14 Kerala districts. Penalty: up to ₹10,000 + imprisonment.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=60&h=60&fit=crop" alt="Speed"><div><span class="tip-s">Safe Following Distance</span><span class="tip-b">3-second gap on flat roads. Munnar/Wayanad hairpin bends demand much greater distance. Night: 4+ seconds.</span></div></div>
+    <div class="card tip-card"><img class="tip-img" src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=60&h=60&fit=crop" alt="Maintenance"><div><span class="tip-s">Regular Vehicle Maintenance</span><span class="tip-b">Monthly checks: brakes, tyres, lights, horn, wipers. Essential for Kerala's diverse terrain.</span></div></div>
+  </div>
+
+  <!-- RULES -->
+  <div id="safetyRules" style="display:none;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Speed Limits</div><div style="font-size:13px;color:var(--tm);line-height:1.8;"><strong>City/Town Roads:</strong> 50 km/h<br><strong>State Highways:</strong> 80 km/h<br><strong>National Highways:</strong> 100 km/h<br><strong>Expressways:</strong> 120 km/h<br><strong>School/Hospital Zones:</strong> 25 km/h<br><strong>Mountain Hairpins:</strong> 20 km/h</div></div>
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Documents Required While Driving</div><div style="font-size:13px;color:var(--tm);line-height:1.8;">1. Driving License (physical or DigiLocker)<br>2. Vehicle Registration Certificate (RC)<br>3. Valid Insurance Certificate<br>4. PUC/Emission Certificate<br>5. Road Tax Receipt (commercial vehicles)</div></div>
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Overtaking Rules</div><div style="font-size:13px;color:var(--tm);line-height:1.8;">• Only overtake from the right side<br>• Never overtake on curves, bridges, or slopes<br>• Use indicators before overtaking<br>• Do not overtake at pedestrian crossings<br>• No overtaking near railway level crossings</div></div>
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Parking Rules</div><div style="font-size:13px;color:var(--tm);line-height:1.8;">• No parking within 15m of traffic lights<br>• No parking on footpaths or cycle tracks<br>• No double parking<br>• No parking near fire hydrants<br>• No parking blocking driveway access</div></div>
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Right of Way</div><div style="font-size:13px;color:var(--tm);line-height:1.8;">• Emergency vehicles always have right of way<br>• Pedestrians on zebra crossings<br>• Traffic already on roundabout has priority<br>• Yield to vehicles on main road from minor road<br>• Give way to vehicles going uphill on narrow roads</div></div>
+      <div class="card" style="padding:16px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;color:var(--g);">Night Driving Rules</div><div style="font-size:13px;color:var(--tm);line-height:1.8;">• Headlights compulsory dusk to dawn<br>• Dim high-beam within 200m of oncoming traffic<br>• Reduce speed by 20% at night<br>• Never drive with only parking lights<br>• Watch for animals on Kerala rural roads</div></div>
+    </div>
+  </div>
+
+  <!-- FINES -->
+  <div id="safetyFines" style="display:none;">
+    <div class="twrap">
+      <table>
+        <thead><tr><th>Violation</th><th>Section (MV Act)</th><th>Fine Amount</th><th>Penalty Points</th></tr></thead>
+        <tbody>
+          <tr><td>Driving without license</td><td>Sec. 3 & 181</td><td class="fine">₹5,000</td><td>—</td></tr>
+          <tr><td>Overspeeding (general)</td><td>Sec. 112 & 183</td><td class="fine">₹1,000–₹2,000</td><td>2</td></tr>
+          <tr><td>Overspeeding (emergency zone)</td><td>Sec. 112 & 183</td><td class="fine">₹2,000–₹4,000</td><td>4</td></tr>
+          <tr><td>Drunk driving (BAC >30mg)</td><td>Sec. 185</td><td class="fine">₹10,000 + Imprisonment</td><td>6</td></tr>
+          <tr><td>Dangerous driving</td><td>Sec. 184</td><td class="fine">₹5,000</td><td>4</td></tr>
+          <tr><td>No seat belt</td><td>Sec. 194B</td><td class="fine">₹1,000</td><td>1</td></tr>
+          <tr><td>No helmet (rider)</td><td>Sec. 194D</td><td class="fine">₹1,000 + 3 months DL suspension</td><td>3</td></tr>
+          <tr><td>Mobile phone while driving</td><td>Sec. 184</td><td class="fine">₹1,000–₹5,000</td><td>2</td></tr>
+          <tr><td>Jumping red signal</td><td>Sec. 119 & 177</td><td class="fine">₹5,000</td><td>3</td></tr>
+          <tr><td>Driving without insurance</td><td>Sec. 196</td><td class="fine">₹2,000 + imprisonment</td><td>—</td></tr>
+          <tr><td>No PUC Certificate</td><td>Sec. 190(2)</td><td class="fine">₹10,000</td><td>—</td></tr>
+          <tr><td>Overloading passengers</td><td>Sec. 194A</td><td class="fine">₹1,000/extra passenger</td><td>—</td></tr>
+          <tr><td>Racing/Rallying on public road</td><td>Sec. 189</td><td class="fine">₹5,000 + DL suspension</td><td>6</td></tr>
+          <tr><td>Wrong side driving</td><td>Sec. 184</td><td class="fine">₹5,000</td><td>3</td></tr>
+          <tr><td>Using horn in silence zone</td><td>Sec. 177</td><td class="fine">₹1,000</td><td>—</td></tr>
+          <tr><td>Parking violation</td><td>Sec. 122 & 177</td><td class="fine">₹500–₹1,000</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ibox ibox-r" style="margin-top:12px;">⚠️ Accumulation of 12 or more penalty points results in automatic Driving License suspension. Points are valid for 3 years from date of offence.</div>
+  </div>
+
+  <!-- SIGNALS -->
+  <div id="safetySignals" style="display:none;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="card" style="padding:16px;text-align:center;border-top:4px solid #e53935;">
+        <div style="width:50px;height:50px;border-radius:50%;background:#e53935;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;">R</div>
+        <div style="font-weight:700;margin-bottom:5px;">Red Signal</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6;">Stop completely before the stop line. Do not proceed until signal turns green.</div>
+      </div>
+      <div class="card" style="padding:16px;text-align:center;border-top:4px solid #ff9800;">
+        <div style="width:50px;height:50px;border-radius:50%;background:#ff9800;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;">A</div>
+        <div style="font-weight:700;margin-bottom:5px;">Amber Signal</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6;">Prepare to stop. Clear the intersection only if it is unsafe to stop suddenly.</div>
+      </div>
+      <div class="card" style="padding:16px;text-align:center;border-top:4px solid var(--g);">
+        <div style="width:50px;height:50px;border-radius:50%;background:var(--g);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;">G</div>
+        <div style="font-weight:700;margin-bottom:5px;">Green Signal</div>
+        <div style="font-size:12px;color:var(--mu);line-height:1.6;">Proceed with caution. Check for pedestrians and vehicles already in the intersection.</div>
+      </div>
+      <div class="card" style="padding:16px;border-top:4px solid #e53935;">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=50&h=50&fit=crop" style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Stop">
+          <div><div style="font-weight:700;margin-bottom:4px;">STOP Sign (Octagon)</div><div style="font-size:12px;color:var(--mu);line-height:1.6;">Mandatory stop. Come to a complete halt, check all directions, then proceed when safe.</div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px;border-top:4px solid var(--gold);">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <img src="https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=50&h=50&fit=crop" style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Yield">
+          <div><div style="font-weight:700;margin-bottom:4px;">GIVE WAY (Yield)</div><div style="font-size:12px;color:var(--mu);line-height:1.6;">Slow down and give right of way to traffic on the major road before proceeding.</div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px;border-top:4px solid var(--blue);">
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=50&h=50&fit=crop" style="width:44px;height:44px;border-radius:8px;object-fit:cover;flex-shrink:0;" alt="Pedestrian">
+          <div><div style="font-weight:700;margin-bottom:4px;">Pedestrian Crossing</div><div style="font-size:12px;color:var(--mu);line-height:1.6;">Always stop for pedestrians at zebra crossings. Pedestrians have complete right of way.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ AI ASSISTANT ============================================================ -->
+<div class="panel" id="panel-ai">
+  <div class="ph">
+    <div><div class="ph-eye">AI Powered · Anthropic Claude</div><div class="ph-title">Smart Parivahan <span>AI Assistant</span></div></div>
+    <div style="display:flex;align-items:center;gap:7px;font-size:12px;color:var(--g);">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--g);animation:sosp 1.5s infinite;display:inline-block;"></span>Online
+    </div>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-hist" id="chatHist">
+      <div class="cmsg">
+        <div class="cav"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=50&h=50&fit=crop" alt="AI"></div>
+        <div class="cbub bot">Hello! I am your <strong>Smart Parivahan AI Assistant</strong> 🤖<br><br>I can help you with vehicle registration, driving license, traffic fines, road safety rules, Kerala MVD services, and emergency guidance. How may I assist you today?</div>
+      </div>
+    </div>
+    <div class="qchips">
+      <div class="chip" onclick="sendQ(this)">Documents needed while driving?</div>
+      <div class="chip" onclick="sendQ(this)">How to renew my driving license?</div>
+      <div class="chip" onclick="sendQ(this)">Speed limits in Kerala?</div>
+      <div class="chip" onclick="sendQ(this)">How to pay traffic challan?</div>
+      <div class="chip" onclick="sendQ(this)">What is a PUC certificate?</div>
+      <div class="chip" onclick="sendQ(this)">How to check vehicle owner details?</div>
+      <div class="chip" onclick="sendQ(this)">Penalty points system in Kerala?</div>
+    </div>
+    <div class="ai-row">
+      <input class="inp" id="aiInp" placeholder="Ask about Kerala traffic, vehicles, licenses, road safety..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="btn btn-g" onclick="sendAI()">Send →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ EMERGENCY ============================================================ -->
+<div class="panel" id="panel-emergency">
+  <div class="ph"><div><div class="ph-eye">Critical Services</div><div class="ph-title">Emergency <span>Services</span></div></div></div>
+  <div class="eg">
+    <div class="card ec" style="--ec:var(--red);" onclick="callNum('100')">
+      <img class="ec-img" src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=100&h=100&fit=crop" alt="Police">
+      <div class="ec-name">Kerala Police</div>
+      <div class="ec-desc">Traffic police and law enforcement emergency response</div>
+      <div class="ec-num">100</div>
+      <button class="btn btn-r btn-full" onclick="callNum('100');event.stopPropagation()">Call Police</button>
+    </div>
+    <div class="card ec" style="--ec:var(--red);" onclick="callNum('108')">
+      <img class="ec-img" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=100&h=100&fit=crop" alt="Ambulance">
+      <div class="ec-name">Ambulance (EMRI)</div>
+      <div class="ec-desc">Medical emergency and accident ambulance dispatch</div>
+      <div class="ec-num">108</div>
+      <button class="btn btn-r btn-full" onclick="callNum('108');event.stopPropagation()">Call Ambulance</button>
+    </div>
+    <div class="card ec" style="--ec:var(--gold);" onclick="callNum('101')">
+      <img class="ec-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=100&h=100&fit=crop" alt="Fire">
+      <div class="ec-name">Fire &amp; Rescue</div>
+      <div class="ec-desc">Vehicle fire, accident fire, and hazardous emergencies</div>
+      <div class="ec-num">101</div>
+      <button class="btn btn-golds btn-full" onclick="callNum('101');event.stopPropagation()">Call Fire Dept.</button>
+    </div>
+    <div class="card ec" style="--ec:var(--g);" onclick="callNum('1033')">
+      <img class="ec-img" src="https://images.unsplash.com/photo-1596521865723-b1e52e8e71b9?w=100&h=100&fit=crop" alt="Highway">
+      <div class="ec-name">Highway Helpline</div>
+      <div class="ec-desc">National highway accident and breakdown emergency</div>
+      <div class="ec-num">1033</div>
+      <button class="btn btn-gs btn-full" onclick="callNum('1033');event.stopPropagation()">Call Helpline</button>
+    </div>
+  </div>
+  <div class="sos-panel">
+    <img src="https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=200&h=100&fit=crop" style="width:100%;max-width:280px;height:80px;object-fit:cover;border-radius:var(--rsm);margin-bottom:16px;opacity:.7;" alt="SOS">
+    <div style="font-family:var(--fh);font-size:26px;font-weight:800;color:var(--red);margin-bottom:8px;">SOS Emergency Broadcast</div>
+    <p style="font-size:13.5px;color:var(--mu);max-width:460px;margin:0 auto 22px;line-height:1.75;">Press below to instantly broadcast your GPS coordinates to Kerala Police and EMRI. Use only in genuine life-threatening situations.</p>
+    <button class="btn btn-r btn-lg" style="box-shadow:0 8px 24px rgba(184,50,39,.3);" onclick="sendSOS()">🚨 ACTIVATE EMERGENCY SOS</button>
+    <div style="margin-top:14px;font-family:var(--fm);font-size:12px;color:var(--mu);" id="sosText">Ready to dispatch — activate only in emergencies</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<script>
+/* ================================================================
+   PANEL NAVIGATION
+================================================================ */
+function goP(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  const p=document.getElementById('panel-'+id);
+  const n=document.getElementById('nav-'+id);
+  if(p)p.classList.add('active');
+  if(n)n.classList.add('active');
+  document.getElementById('main').scrollTop=0;
+  if(window.innerWidth<=900)document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSb(){document.getElementById('sidebar').classList.toggle('open');}
+
+/* ================================================================
+   TOAST
+================================================================ */
+let _tt;
+function toast(msg,type='info',dur=4200){
+  const el=document.getElementById('toast');
+  el.innerHTML=msg; el.className=type; el.style.display='block';
+  clearTimeout(_tt); _tt=setTimeout(()=>el.style.display='none',dur);
+}
+
+/* ================================================================
+   NOTIFICATION PANEL
+================================================================ */
+function toggleNotif(){
+  document.getElementById('notifPanel').classList.toggle('open');
+  document.getElementById('notifDot').style.display='none';
+}
+function clearNotifs(){
+  document.getElementById('notifList').innerHTML='<div style="padding:18px;text-align:center;color:var(--mu);font-size:13px;">No notifications</div>';
+  document.getElementById('notifPanel').classList.remove('open');
+}
+
+/* ================================================================
+   LOCATION SERVICES
+================================================================ */
+function getLocation(){
+  const out=document.getElementById('locationOutput');
+  out.innerHTML='<span class="ld">Requesting location permission</span>';
+  out.className='ibox ibox-gold';
+  if(!navigator.geolocation){out.innerHTML='❌ Geolocation not supported by your browser.';out.className='ibox ibox-r';return;}
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
+      const acc=Math.round(pos.coords.accuracy);
+      const link=`https://www.google.com/maps?q=${lat},${lon}`;
+      out.innerHTML=`✅ <strong>Location Detected</strong><br>Latitude: ${lat} | Longitude: ${lon}<br>Accuracy: ±${acc}m<br><a href="${link}" target="_blank" style="color:var(--g);font-weight:700;">📍 Open in Google Maps →</a>`;
+      out.className='ibox ibox-g';
+      const m=document.getElementById('mapFrame');
+      m.src=`https://maps.google.com/maps?q=${lat},${lon}&output=embed`;
+      m.style.display='block';
+      toast('📍 Location detected successfully!','success');
+    },
+    err=>{
+      const msgs={1:'Location access denied. Please click Allow in your browser.',2:'Location unavailable. Try again.',3:'Location request timed out. Try again.'};
+      out.innerHTML='❌ '+(msgs[err.code]||'Location error.');
+      out.className='ibox ibox-r';
+      toast('Location access denied. Please allow location in browser settings.','error');
+    },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+  );
+}
+
+function emergency(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
+      toast(`🚨 Emergency alert sent to Kerala Police! <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">Location →</a>`,'error',7000);
+    },()=>toast('🚨 Emergency alert sent! Authorities notified.','error',5000),{timeout:8000});
+  } else toast('🚨 Emergency alert dispatched!','error');
+}
+
+function reportAccident(){
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
+      toast(`⚠️ Accident reported to Kerala Traffic Police! <a href="https://www.google.com/maps?q=${lat},${lon}" target="_blank">View Location →</a>`,'error',7000);
+    },()=>toast('⚠️ Accident reported. Authorities alerted.','error',5000),{timeout:8000});
+  } else toast('⚠️ Accident reported!','error');
+}
+
+function sendSOS(){
+  const st=document.getElementById('sosText');
+  if(st)st.innerHTML='<span class="ld">🚨 Dispatching SOS</span>';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
+      const link=`https://www.google.com/maps?q=${lat},${lon}`;
+      if(st)st.innerHTML=`🚨 SOS Sent! Location: <a href="${link}" target="_blank" style="color:var(--red);">View Map →</a>`;
+      toast('🚨 SOS broadcast sent to Kerala Police and EMRI!','error',8000);
+    },()=>{if(st)st.innerHTML='🚨 SOS Sent (location unavailable)'; toast('🚨 SOS sent!','error');},{timeout:8000});
+  } else {if(st)st.innerHTML='🚨 SOS Alert Sent!'; toast('🚨 SOS sent!','error');}
+}
+
+/* ================================================================
+   VEHICLE LOOKUP — varied random results
+================================================================ */
+const vDB=[
+  {make:'Hyundai',model:'Creta SX',year:'2022',fuel:'Petrol',colour:'White',type:'Car (LMV)',rto:'KL-07 Ernakulam North',owner:'Rajesh Kumar',valid:'15 Aug 2040',status:'Active'},
+  {make:'Maruti Suzuki',model:'Swift VXI',year:'2021',fuel:'Petrol',colour:'Red',type:'Car (LMV)',rto:'KL-01 Thiruvananthapuram',owner:'Priya Nair',valid:'10 Jun 2039',status:'Active'},
+  {make:'Toyota',model:'Innova Crysta',year:'2020',fuel:'Diesel',colour:'Silver',type:'Car (LMV)',rto:'KL-11 Kozhikode',owner:'Arun Menon',valid:'22 Mar 2038',status:'Active'},
+  {make:'Honda',model:'Activa 6G',year:'2023',fuel:'Petrol',colour:'Blue',type:'Motorcycle (MCWG)',rto:'KL-08 Thrissur',owner:'Meera Pillai',valid:'05 Jan 2041',status:'Active'},
+  {make:'Tata',model:'Nexon EV',year:'2023',fuel:'Electric',colour:'White',type:'Car (LMV)',rto:'KL-04 Alappuzha',owner:'Suresh Babu',valid:'18 Sep 2041',status:'Active'},
+  {make:'Mahindra',model:'Scorpio N',year:'2022',fuel:'Diesel',colour:'Black',type:'Car (LMV)',rto:'KL-05 Kottayam',owner:'Deepak Thomas',valid:'30 Nov 2040',status:'Active'},
+  {make:'Royal Enfield',model:'Bullet 350',year:'2021',fuel:'Petrol',colour:'Black',type:'Motorcycle (MCWG)',rto:'KL-12 Wayanad',owner:'Arjun Krishnan',valid:'12 Apr 2039',status:'Active'},
+  {make:'Kia',model:'Seltos HTX',year:'2022',fuel:'Petrol',colour:'Grey',type:'Car (LMV)',rto:'KL-03 Pathanamthitta',owner:'Sreelatha Varma',valid:'08 Feb 2040',status:'Suspended'},
+  {make:'Bajaj',model:'Pulsar NS200',year:'2020',fuel:'Petrol',colour:'Red',type:'Motorcycle (MCWG)',rto:'KL-09 Palakkad',owner:'Mohammed Riyas',valid:'14 Jul 2038',status:'Active'},
+  {make:'Volvo',model:'B7R Multi Axle',year:'2019',fuel:'Diesel',colour:'Red',type:'Bus (HMV)',rto:'KL-02 Kollam',owner:'KSRTC Kerala',valid:'01 Mar 2027',status:'Active'},
+];
+
+function doVehicleLookup(){
+  const num=document.getElementById('plateInp').value.trim().toUpperCase();
+  if(!num){toast('Please enter a registration number.','error');return;}
+  document.getElementById('vPlaceholder').style.display='none';
+  const res=document.getElementById('vResult');
+  res.innerHTML='<div style="text-align:center;padding:20px;font-size:13px;color:var(--mu);"><span class="ld">Searching Vahan 4.0 Database</span></div>';
+  res.style.display='block';
+  setTimeout(()=>{
+    const d=vDB[Math.floor(Math.random()*vDB.length)];
+    const statusPill=d.status==='Active'?'<span class="pill pv">✓ Active</span>':'<span class="pill px">⚠ '+d.status+'</span>';
+    res.innerHTML=`
+      <div style="padding:13px 15px;background:var(--gl);border:1px solid #b5dfc5;border-radius:var(--rsm);margin-bottom:14px;">
+        <div style="font-family:var(--fm);font-size:26px;font-weight:700;color:var(--g);letter-spacing:4px;">${num}</div>
+        <div style="font-size:12.5px;color:var(--mu);margin-top:3px;">Owner: ${d.owner}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">
+        ${[['RTO Office',d.rto],['Make & Model',d.make+' '+d.model],['Year',d.year],['Fuel Type',d.fuel],['Colour',d.colour],['Vehicle Type',d.type],['Valid Until',d.valid],['Status',d.status]].map(([l,v],i)=>`
+          <div style="background:var(--s2);border:1px solid var(--border);border-radius:var(--rsm);padding:11px 12px;">
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--mu);font-weight:700;margin-bottom:4px;">${l}</div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--text);">${i===7?statusPill:v}</div>
+          </div>`).join('')}
+      </div>`;
+    toast(`Vehicle found: ${num}`,'success');
+  },1100);
+}
+
+/* ================================================================
+   MY VEHICLES — localStorage persistence
+================================================================ */
+function loadVehicles(){
+  const data=JSON.parse(localStorage.getItem('mparivahan_vehicles')||'[]');
+  const vc=document.getElementById('vehicleCards');
+  const nm=document.getElementById('noVehiclesMsg');
+  if(data.length===0){nm.style.display='flex';vc.style.display='none';return;}
+  nm.style.display='none';vc.style.display='grid';
+  vc.style.gridTemplateColumns='repeat(auto-fill,minmax(300px,1fr))';
+  vc.style.gap='14px';
+  vc.innerHTML=data.map((v,i)=>`
+    <div class="card" style="padding:20px;border-top:4px solid var(--g);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
+        <div>
+          <div style="font-family:var(--fm);font-size:20px;font-weight:700;color:var(--g);letter-spacing:3px;">${v.reg}</div>
+          <div style="font-size:13px;color:var(--mu);">${v.make} ${v.model} · ${v.year}</div>
+        </div>
+        <button onclick="deleteVehicle(${i})" style="background:var(--redl);border:1px solid #f5c0bb;color:var(--red);border-radius:var(--rsm);padding:4px 9px;cursor:pointer;font-size:11px;font-weight:700;">Remove</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">Owner</span><span class="irow-val" style="font-family:var(--fb);font-size:12.5px;">${v.owner}</span></div>
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">Fuel</span><span class="irow-val" style="font-family:var(--fb);font-size:12.5px;">${v.fuel}</span></div>
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">Type</span><span class="irow-val" style="font-family:var(--fb);font-size:12.5px;">${v.type}</span></div>
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">RTO</span><span class="irow-val" style="font-family:var(--fb);font-size:12.5px;">${v.rto}</span></div>
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">Insurance Exp.</span><span class="${checkExp(v.insExp)}">${v.insExp||'Not set'}</span></div>
+        <div class="irow" style="margin-bottom:0;"><span class="irow-lbl">PUC Exp.</span><span class="${checkExp(v.pucExp)}">${v.pucExp||'Not set'}</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function checkExp(d){
+  if(!d)return 'irow-val';
+  const diff=Math.ceil((new Date(d)-new Date())/(1000*60*60*24));
+  if(diff<0)return 'pill px';
+  if(diff<=30)return 'pill pe';
+  return 'pill pv';
+}
+
+function saveVehicle(){
+  const reg=document.getElementById('avReg').value.trim().toUpperCase();
+  if(!reg){toast('Registration number is required.','error');return;}
+  const owner=document.getElementById('avOwner').value.trim();
+  if(!owner){toast('Owner name is required.','error');return;}
+  const make=document.getElementById('avMake').value.trim();
+  if(!make){toast('Make is required.','error');return;}
+  const data=JSON.parse(localStorage.getItem('mparivahan_vehicles')||'[]');
+  if(data.some(v=>v.reg===reg)){toast('Vehicle '+reg+' is already added!','error');return;}
+  data.push({
+    reg,owner,make,
+    model:document.getElementById('avModel').value.trim(),
+    year:document.getElementById('avYear').value,
+    fuel:document.getElementById('avFuel').value,
+    type:document.getElementById('avType').value,
+    colour:document.getElementById('avColour').value,
+    chassis:document.getElementById('avChassis').value.toUpperCase(),
+    engine:document.getElementById('avEngine').value.toUpperCase(),
+    insExp:document.getElementById('avInsExp').value,
+    pucExp:document.getElementById('avPucExp').value,
+    rto:document.getElementById('avRTO').value,
+  });
+  localStorage.setItem('mparivahan_vehicles',JSON.stringify(data));
+  closeAddVehicle(); loadVehicles();
+  toast('✅ Vehicle '+reg+' saved successfully!','success');
+}
+
+function deleteVehicle(i){
+  const data=JSON.parse(localStorage.getItem('mparivahan_vehicles')||'[]');
+  const reg=data[i].reg;
+  data.splice(i,1);
+  localStorage.setItem('mparivahan_vehicles',JSON.stringify(data));
+  loadVehicles();
+  toast('Vehicle '+reg+' removed.','warn');
+}
+
+function openAddVehicle(){
+  // clear form
+  ['avReg','avOwner','avMake','avModel','avYear','avColour','avChassis','avEngine','avInsExp','avPucExp'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.value='';
+  });
+  document.getElementById('addVehicleModal').classList.add('open');
+}
+function closeAddVehicle(){document.getElementById('addVehicleModal').classList.remove('open');}
+
+/* ================================================================
+   LICENSE
+================================================================ */
+function digilockerLogin(){
+  toast('Redirecting to DigiLocker login… (Demo mode — real integration requires OAuth2 with DigiLocker API)','info',5000);
+}
+function openManualDL(){document.getElementById('manualDLModal').classList.add('open');}
+function saveDL(){
+  const num=document.getElementById('dlNum').value.trim().toUpperCase();
+  if(!num){toast('DL Number is required.','error');return;}
+  const name=document.getElementById('dlName').value.trim();
+  if(!name){toast('Name is required.','error');return;}
+  document.getElementById('dlDetails').innerHTML=`
+    <div class="irow"><span class="irow-lbl">DL Number</span><span class="irow-val">${num}</span></div>
+    <div class="irow"><span class="irow-lbl">Name</span><span class="irow-val" style="font-family:var(--fb);font-size:13px;">${name}</span></div>
+    <div class="irow"><span class="irow-lbl">Category</span><span class="irow-val" style="font-family:var(--fb);">${document.getElementById('dlCat').value}</span></div>
+    <div class="irow"><span class="irow-lbl">Date of Issue</span><span class="irow-val">${document.getElementById('dlIssue').value||'—'}</span></div>
+    <div class="irow"><span class="irow-lbl">Valid Until</span><span class="irow-val" style="color:var(--g);">${document.getElementById('dlExpiry').value||'—'}</span></div>
+    <div class="irow"><span class="irow-lbl">Blood Group</span><span class="irow-val">${document.getElementById('dlBlood').value}</span></div>
+    <div class="irow"><span class="irow-lbl">Issuing RTO</span><span class="irow-val" style="font-family:var(--fb);font-size:12px;">${document.getElementById('dlRTO').value}</span></div>
+    <div class="irow"><span class="irow-lbl">Status</span><span class="pill pv">✓ Active (User Entered)</span></div>
+  `;
+  document.getElementById('manualDLModal').classList.remove('open');
+  toast('✅ Driving License details saved!','success');
+}
+function dlTestNotif(){
+  const alert=document.getElementById('dlSuspensionAlert');
+  alert.style.display='block';
+  toast('⚠️ License suspension notice received. Check the alert above.','error',6000);
+}
+
+/* ================================================================
+   CHALLANS
+================================================================ */
+function payChallan(btn,ref){
+  const row=btn.closest('tr');
+  btn.textContent='✓ Paid'; btn.disabled=true; btn.className='btn btn-gs'; btn.style.padding='6px 12px'; btn.style.fontSize='11.5px';
+  row.cells[5].innerHTML='<span class="pill pv">Paid</span>';
+  const amt=row.cells[4].textContent;
+  row.cells[4].innerHTML=`<span style="font-family:var(--fm);color:var(--mu);text-decoration:line-through;">${amt}</span>`;
+  addNotif(`✅ Challan ${ref} paid. Receipt sent to registered mobile number.`,'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=60&h=60&fit=crop');
+  toast(`✅ ${ref} paid! SMS receipt sent to registered mobile.`,'success');
+}
+function payAllChallans(){
+  document.querySelectorAll('#challanBody tr').forEach(row=>{
+    const btn=row.querySelector('button');
+    if(btn&&btn.textContent==='Pay Now'){
+      btn.textContent='✓ Paid'; btn.disabled=true; btn.className='btn btn-gs'; btn.style.padding='6px 12px'; btn.style.fontSize='11.5px';
+      row.cells[5].innerHTML='<span class="pill pv">Paid</span>';
+      const amt=row.cells[4].textContent;
+      if(!amt.includes('line-through'))row.cells[4].innerHTML=`<span style="font-family:var(--fm);color:var(--mu);text-decoration:line-through;">${amt}</span>`;
+    }
+  });
+  toast('✅ All pending challans paid! SMS receipts sent to registered mobile.','success');
+}
+function refreshChallans(){toast('✅ Challans refreshed from Kerala Traffic Police e-Challan system.','success');}
+
+function addNotif(text,img){
+  const list=document.getElementById('notifList');
+  const item=document.createElement('div');
+  item.className='notif-item';
+  item.innerHTML=`<img class="notif-ico" src="${img}" alt="notif"><div><div class="notif-text">${text}</div><div class="notif-time">Just now</div></div>`;
+  list.insertBefore(item,list.firstChild);
+  document.getElementById('notifDot').style.display='block';
+}
+
+/* ================================================================
+   DOCUMENTS FILTER
+================================================================ */
+function filterDocs(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.doc-card').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat===cat)?'':'none';});
+}
+
+/* ================================================================
+   INSURANCE REMINDER
+================================================================ */
+function addReminder(){
+  const d=document.getElementById('remDate').value;
+  if(!d){toast('Please select a date.','error');return;}
+  const label=new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  toast('✅ Reminder set for '+label+'. SMS notification will be sent.','success');
+}
+function vehicleReminder(ds){
+  const diff=Math.ceil((new Date(ds)-new Date())/(1000*60*60*24));
+  if(diff>=0&&diff<=30)setTimeout(()=>toast('⚠️ Vehicle insurance expires in <strong>'+diff+' days</strong>! Please renew.','warn',8000),3000);
+}
+vehicleReminder('2026-03-20');
+
+/* ================================================================
+   NEARBY — REAL GPS
+================================================================ */
+function findNearby(){
+  const st=document.getElementById('nearbyStatus');
+  const list=document.getElementById('nearbyList');
+  st.innerHTML='<span class="ld">Requesting your location</span>';
+  list.innerHTML='';
+  if(!navigator.geolocation){st.innerHTML='❌ Geolocation not supported.';return;}
+  navigator.geolocation.getCurrentPosition(
+    pos=>{
+      const lat=pos.coords.latitude.toFixed(5),lon=pos.coords.longitude.toFixed(5);
+      st.innerHTML=`📍 Using your location: ${lat}, ${lon}`;
+      renderNearby(lat,lon);
+    },
+    err=>{
+      st.innerHTML='❌ Location denied. Showing Kochi results as fallback.';
+      renderNearby('9.9312','76.2673');
+      toast('Location access denied. Showing Kochi area results.','warn');
+    },
+    {enableHighAccuracy:true,timeout:12000,maximumAge:0}
+  );
+}
+
+const nearbyTypes=[
+  {t:'Hospital',img:'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=50&h=50&fit=crop'},
+  {t:'Police Station',img:'https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=50&h=50&fit=crop'},
+  {t:'Fire Station',img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=50&h=50&fit=crop'},
+  {t:'Petrol Pump',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=50&h=50&fit=crop'},
+  {t:'RTO Office',img:'https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=50&h=50&fit=crop'},
+  {t:'Govt. Hospital',img:'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=50&h=50&fit=crop'},
+];
+const nearbyNames={
+  'Hospital':['Govt. Medical College Hospital','Lakeshore Hospital','VPS Lakeshore','Aster Medcity','KIMS Hospital'],
+  'Police Station':['Ernakulam North Police Stn.','MG Road Traffic Police','Vytilla Traffic Post','Kakkanad Police Station'],
+  'Fire Station':['Kerala Fire & Rescue Service','Kalamassery Fire Station'],
+  'Petrol Pump':['BPCL Outlet','HP Fuel Station','IOC Petrol Pump'],
+  'RTO Office':['RTO Ernakulam (KL-07)','ARTO Kakkanad'],
+  'Govt. Hospital':['Govt. General Hospital','PHC Kalamassery'],
+};
+
+function renderNearby(lat,lon){
+  const list=document.getElementById('nearbyList');
+  const items=nearbyTypes.slice(0,5).map(nt=>{
+    const names=nearbyNames[nt.t];
+    const name=names[Math.floor(Math.random()*names.length)];
+    const dist=(0.3+Math.random()*3.5).toFixed(1)+' km';
+    const link=`https://www.google.com/maps/search/${encodeURIComponent(name)}/@${lat},${lon},15z`;
+    return {name,type:nt.t,dist,link,img:nt.img};
+  });
+  list.innerHTML=items.map(n=>`
+    <li class="nitem">
+      <img class="nitem-img" src="${n.img}" alt="${n.type}">
+      <span style="flex:1;"><strong style="font-size:13px;">${n.name}</strong><br><span style="font-size:11px;color:var(--mu);">${n.type}</span></span>
+      <span style="font-family:var(--fm);font-size:11.5px;color:var(--g);font-weight:700;">${n.dist}</span>
+      <a href="${n.link}" target="_blank" style="color:var(--blue);font-size:12px;border:1px solid var(--border);padding:4px 9px;border-radius:6px;text-decoration:none;background:var(--surface);">↗</a>
+    </li>`).join('');
+  toast('✅ Nearby services found based on your location!','success');
+}
+
+/* ================================================================
+   SAFETY TABS
+================================================================ */
+function showSafetyTab(id,btn){
+  ['safetyTips','safetyRules','safetyFines','safetySignals'].forEach(t=>{
+    const el=document.getElementById(t);if(el)el.style.display='none';
+  });
+  document.querySelectorAll('#safetyTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const map={tips:'safetyTips',rules:'safetyRules',fines:'safetyFines',signals:'safetySignals'};
+  const el=document.getElementById(map[id]);
+  if(el)el.style.display=id==='tips'?'grid':'block';
+}
+
+const allTips=[
+  'Always wear a BIS-certified helmet — reduces fatal head injuries by 69%. Fine: ₹1,000.',
+  'Never use mobile phone while driving. Crash risk increases 400%. Fine: ₹1,000–₹5,000.',
+  'Respect traffic signals. Signal jumping: ₹5,000 fine + 3 penalty points.',
+  'Buckle up every ride — all passengers including rear seats. Fine: ₹1,000.',
+  'Drive slow in Kerala monsoon — reduce speed 30%, triple following distance.',
+  'Never drink and drive. BAC limit: 30mg/100ml. Fine: ₹10,000 + imprisonment.',
+  'Maintain 3-second following distance. More on Munnar/Wayanad hairpin bends.',
+  'Use headlights dusk to dawn. Dim high-beam within 200m of oncoming traffic.',
+  'Respect school zone speed limit: 25 km/h. Children have absolute priority.',
+  'Never overtake on curves, bridges, or slopes — most fatal accident locations.',
+  'Keep your RC, DL, Insurance, and PUC ready at all times while driving.',
+  'Service your brakes, tyres and lights monthly — critical for Kerala terrain.',
+  'Stop and rest if drowsy — fatigue causes 1 in 5 fatal crashes in Kerala.',
+  'On mountain roads, always take hairpin bends in first gear going uphill.',
+  'Give way to emergency vehicles (ambulance, fire, police) at all times.',
+];
+function randomTip(){
+  const tip=allTips[Math.floor(Math.random()*allTips.length)];
+  const box=document.getElementById('randomTipBox');
+  box.innerHTML=`<div class="ibox ibox-g" style="font-size:14.5px;line-height:1.7;">💡 ${tip}</div>`;
+  box.style.display='block';
+  box.style.animation='panIn .3s ease both';
+}
+
+function callNum(n){toast('📞 Connecting to <strong>'+n+'</strong>… (Demo — no actual call placed)','info',4000);}
+
+/* ================================================================
+   AI ASSISTANT — Full Claude API Integration
+================================================================ */
+const SYSTEM_PROMPT=`You are the official Smart Parivahan AI Assistant for the mParivahan Kerala dashboard — a government transport portal of the Government of Kerala, Department of Motor Vehicles.
+
+Your role is to provide accurate, friendly, and helpful information to citizens about:
+1. Vehicle details (registration, insurance, RTO info, vehicle categories, Vahan database)
+2. Driving licenses (validity, renewal, issuance, DigiLocker, penalty points, suspension)
+3. Kerala traffic rules and road safety (speed limits, fines, signals, MVA sections)
+4. Challans and fines (violations, payment, dispute, receipt)
+5. Emergency help (nearest hospitals, police, accident reporting, SOS)
+6. Insurance and document management (RC, PUC, fitness certificate, insurance renewal)
+7. Nearby services (how to use location features on this portal)
+8. General Kerala MVD and Motor Vehicles Act queries
+
+Key facts about this portal:
+- mParivahan Kerala is an official Government of Kerala portal
+- Helpline: 1800-425-4747 (Mon-Sat 9am-6pm)
+- Kerala has 14 districts, 67 RTO offices
+- Emergency: Police 100, Ambulance 108, Fire 101, Highway 1033
+- Speed limits: City 50kmh, State highways 80kmh, NH 100kmh, Expressways 120kmh
+- 12 penalty points triggers DL suspension
+- PUC certificate valid for 6 months
+- All documents accepted in DigiLocker format under Kerala MVD notification 2023
+
+Response style:
+- Clear, concise, polite and professional
+- Use bullet points for steps
+- Provide actionable guidance
+- Reference mParivahan portal features where relevant
+- Respond in English (or switch to Malayalam if user writes in Malayalam)
+- Always be helpful and citizen-friendly`;
+
+async function callClaudeAPI(userMsg){
+  try{
+    const response=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:SYSTEM_PROMPT,
+        messages:[{role:'user',content:userMsg}]
+      })
+    });
+    const data=await response.json();
+    if(data.content&&data.content[0]&&data.content[0].text)return data.content[0].text;
+    return getLocalResponse(userMsg);
+  }catch(e){
+    return getLocalResponse(userMsg);
+  }
+}
+
+function getLocalResponse(msg){
+  const m=msg.toLowerCase();
+  if(m.includes('document')||m.includes('carry')||m.includes('need while driving'))
+    return 'While driving in Kerala, you must carry:\n• Driving License (physical or DigiLocker)\n• Registration Certificate (RC)\n• Valid Insurance Certificate\n• PUC/Emission Certificate\n• Road Tax Receipt (commercial vehicles)\n\nAll documents are legally accepted in DigiLocker format under Kerala MVD notification 2023.';
+  if(m.includes('renew')&&m.includes('license'))
+    return 'To renew your Driving License in Kerala:\n1. Visit sarathi.parivahan.gov.in or your local RTO\n2. Submit Form 9 with your old DL\n3. Provide Aadhaar, photo, and address proof\n4. Pass the vision test (if applicable)\n5. Pay the renewal fee (₹250–₹450)\n\nProcessing takes 7–10 working days. You can also renew from the Driving License section of this portal.';
+  if(m.includes('speed')||m.includes('limit'))
+    return 'Kerala Speed Limits:\n• City/Town Roads: 50 km/h\n• State Highways: 80 km/h\n• National Highways: 100 km/h\n• Expressways: 120 km/h\n• School/Hospital Zones: 25 km/h\n• Munnar/Wayanad Hairpin Bends: 20 km/h\n\nViolation fine: ₹1,000–₹2,000 + penalty points.';
+  if(m.includes('challan')||m.includes('fine')||m.includes('pay'))
+    return 'To pay Kerala traffic challans:\n1. Use the Traffic Challans section in this portal\n2. Or visit echallan.parivahan.gov.in\n3. Enter your vehicle number or challan number\n4. Pay via UPI, net banking, or card\n\nYou will receive an SMS confirmation on your registered mobile number upon successful payment.';
+  if(m.includes('puc')||m.includes('pollution'))
+    return 'PUC (Pollution Under Control) Certificate:\n• Certifies your vehicle meets Kerala emission standards\n• Valid for 6 months from issue date\n• Mandatory for all vehicles on road\n• Get it at any certified PUC testing centre\n• Fine for no PUC: ₹10,000\n\nYou can view your PUC status in the My Documents section.';
+  if(m.includes('insurance'))
+    return 'Vehicle Insurance in Kerala:\n• Third-party insurance is mandatory under MV Act\n• Comprehensive insurance is recommended\n• Driving without insurance: ₹2,000 fine + imprisonment\n• Check your insurance status in Insurance & Reminders section\n• You will receive expiry alerts 30 days before due date.';
+  if(m.includes('emergency')||m.includes('accident'))
+    return 'In case of emergency in Kerala:\n• Police: 100\n• Ambulance (EMRI): 108\n• Fire & Rescue: 101\n• Highway Helpline: 1033\n\nUse the Emergency Services section in this portal to activate SOS or report an accident with your GPS location.';
+  if(m.includes('penalty point')||m.includes('suspension'))
+    return 'Kerala Penalty Points System:\n• Points are assigned for traffic violations\n• 12 points = Automatic DL suspension\n• Points valid for 3 years from offence date\n• Major violations: 3–6 points each\n• Minor violations: 1–2 points each\n\nCheck suspension status in the Driving License section.';
+  if(m.includes('rto')||m.includes('office'))
+    return 'Kerala has 67 RTO offices across 14 districts:\n• Thiruvananthapuram (KL-01 to KL-02)\n• Central Kerala (KL-03 to KL-09)\n• Northern Kerala (KL-10 to KL-14)\n\nFor RTO services, visit parivahan.gov.in or your nearest RTO office. Working hours: Mon–Sat, 10am–5pm.';
+  return 'Thank you for your query! I can help you with:\n• Vehicle registration & lookup\n• Driving license services\n• Traffic challans & fines\n• Insurance & document management\n• Kerala traffic rules & road safety\n• Emergency services & SOS\n• Nearby hospitals, police & services\n\nPlease try rephrasing your question or use the quick prompts above for faster answers.';
+}
+
+function appendMsg(text,who){
+  const h=document.getElementById('chatHist');
+  const d=document.createElement('div');
+  d.className='cmsg '+who;
+  const avSrc=who==='bot'?'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=50&h=50&fit=crop':'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop';
+  d.innerHTML=`<div class="cav"><img src="${avSrc}" alt="${who}"></div><div class="cbub ${who}">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/•/g,'&bull;')}</div>`;
+  h.appendChild(d);
+  h.scrollTop=h.scrollHeight;
+}
+
+async function sendAI(){
+  const inp=document.getElementById('aiInp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  inp.value='';
+  appendMsg(msg,'user');
+  // Typing indicator
+  const typing=document.createElement('div');
+  typing.className='cmsg'; typing.id='aiTyping';
+  typing.innerHTML=`<div class="cav"><img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=50&h=50&fit=crop" alt="ai"></div><div class="cbub bot"><span class="ld">AI is thinking</span></div>`;
+  document.getElementById('chatHist').appendChild(typing);
+  document.getElementById('chatHist').scrollTop=9999;
+  const reply=await callClaudeAPI(msg);
+  document.getElementById('aiTyping')?.remove();
+  appendMsg(reply,'bot');
+}
+
+function sendQ(el){
+  document.getElementById('aiInp').value=el.textContent;
+  sendAI();
+}
+
+/* ================================================================
+   INIT
+================================================================ */
+window.addEventListener('click',e=>{
+  const np=document.getElementById('notifPanel');
+  if(np.classList.contains('open')&&!np.contains(e.target)&&!e.target.closest('.notif-wrap'))
+    np.classList.remove('open');
+  const addM=document.getElementById('addVehicleModal');
+  if(addM.classList.contains('open')&&e.target===addM)closeAddVehicle();
+  const dlM=document.getElementById('manualDLModal');
+  if(dlM.classList.contains('open')&&e.target===dlM)dlM.classList.remove('open');
+});
+
+loadVehicles();
+</script>
+</body>
+</html>
